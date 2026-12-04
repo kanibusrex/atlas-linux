@@ -217,6 +217,7 @@ svg.ico { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: r
 .chip:hover { background: var(--surface-2); }
 .chip.on { background: var(--accent-soft); color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
 .chips .lab { color: var(--muted); font-size: 12px; margin-right: 2px; }
+.chips.brpre { border: 0; padding: 0; margin: 2px 0 12px; }
 .chips select, .chips input { height: 26px; border-radius: 7px; border: 1px solid color-mix(in srgb, var(--line) 80%, transparent); background: var(--surface-2); padding: 0 6px; font-size: 12px; }
 
 .banner { display: flex; align-items: center; gap: 10px; padding: 6px 12px; background: color-mix(in srgb, var(--surface) 86%, var(--accent)); border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent); font-size: 12.5px; color: var(--text-2); }
@@ -3752,10 +3753,18 @@ html[data-glass] { background: transparent; }
       "<label class='chk'><input type='checkbox' id='brKeep' checked> Leave the file types (.docx, .pdf...) as they are</label>" +
       "<div class='rwrap'><table class='rtable'><thead><tr><th>Now</th><th>Becomes</th></tr></thead><tbody id='brRows'></tbody></table></div><div class='warn' id='brWarn'></div>";
     var result = [];
+    /* Remove brackets: the bracket, what's in it, and the space beside it ("Song [2019]" -> "Song", "[HD] Film" -> "Film",
+       "A [x] B" -> "A B"). One at the start goes with the space after it; anywhere else, with the space before it. */
+    var pair = function (o, c) { return "^\\" + o + "[^\\" + c + "]*\\" + c + "\\s*|\\s*\\" + o + "[^\\" + c + "]*\\" + c; };
+    var PRESETS = [["sq", "[ \u2026 ]", pair("[", "]")], ["rd", "( \u2026 )", pair("(", ")")], ["cu", "{ \u2026 }", pair("{", "}")]];
+    PRESETS.push(["any", "Any brackets", PRESETS.map(function (x) { return x[2]; }).join("|")]);
     function form() {
       var f = {
         replace: "<div class='frow'><div class='fld'><label>Find</label><input data-k='find' value='" + esc(st.find) + "' spellcheck='false'></div><div class='fld'><label>Replace with</label><input data-k='rep' value='" + esc(st.rep) + "' spellcheck='false'></div></div>" +
-          "<div class='frow' style='gap:18px'><label class='chk'><input type='checkbox' data-k='regex'" + (st.regex ? " checked" : "") + "> Pattern (regular expression)</label><label class='chk'><input type='checkbox' data-k='caseS'" + (st.caseS ? " checked" : "") + "> Match capitals</label></div>",
+          "<div class='frow' style='gap:18px'><label class='chk'><input type='checkbox' data-k='regex'" + (st.regex ? " checked" : "") + "> Pattern (regular expression)</label><label class='chk'><input type='checkbox' data-k='caseS'" + (st.caseS ? " checked" : "") + "> Match capitals</label></div>" +
+          "<div class='chips brpre'><span class='lab'>Remove brackets</span>" + PRESETS.map(function (x) {
+            return "<button class='chip" + (st.regex && st.find === x[2] && !st.rep ? " on" : "") + "' data-pre='" + x[0] + "' title='Take out the brackets, what is in them and the space beside them'>" + esc(x[1]) + "</button>";
+          }).join("") + "</div>",
         add: "<div class='frow'><div class='fld'><label>Before the name</label><input data-k='pre' value='" + esc(st.pre) + "' spellcheck='false'></div><div class='fld'><label>After the name</label><input data-k='suf' value='" + esc(st.suf) + "' spellcheck='false'></div></div>",
         number: "<div class='frow'><div class='fld' style='flex:2'><label>New name</label><input data-k='pattern' value='" + esc(st.pattern) + "' spellcheck='false'><span class='hint'>{name} is the name now, {n} the number, {date} the file's date</span></div>" +
           "<div class='fld'><label>Start at</label><input data-k='start' type='number' value='" + st.start + "'></div><div class='fld'><label>Digits</label><input data-k='pad' type='number' min='1' max='6' value='" + st.pad + "'></div></div>",
@@ -3835,6 +3844,13 @@ html[data-glass] { background: transparent; }
           upd(s);
         });
         s.querySelector("#brForm").addEventListener("click", function (ev) {
+          var pr = ev.target.closest("[data-pre]");
+          if (pr) {
+            var x = PRESETS.filter(function (y) { return y[0] === pr.getAttribute("data-pre"); })[0];
+            st.find = x[2]; st.rep = ""; st.regex = true;
+            paint(s);
+            return;
+          }
           var b = ev.target.closest("[data-c]"); if (!b) { return; }
           st.kase = b.getAttribute("data-c");
           s.querySelectorAll("#brCase button").forEach(function (x) { x.classList.toggle("on", x === b); });
