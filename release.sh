@@ -1,11 +1,12 @@
 #!/bin/bash
 # Releases the version in atlas.py:  ./release.sh notes.md
 #   1. pushes main and waits for its build to pass
-#   2. builds the AppImage
-#   3. tags vX.Y.Z and makes the release as a DRAFT with the AppImage and the notes
-#   4. the tag's build attaches the Windows installer and the Mac disk image, then publishes the release
+#   2. builds the AppImage (on Linux; from a Mac, the tag's build makes it)
+#   3. tags vX.Y.Z and makes the release as a DRAFT with the AppImage (on Linux) and the notes
+#   4. the tag's build attaches the Windows installer, the Mac disk image and (if not there yet) the
+#      AppImage, then publishes the release
 #      (so Atlas never offers an update whose file for its system isn't there yet)
-#   5. installs the new AppImage in ~/Applications
+#   5. on Linux, installs the new AppImage in ~/Applications
 # A version is released once: bump VERSION in atlas.py for every release, never replace a release's files.
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -36,20 +37,27 @@ echo "== $tag from $(git log -1 --format='%h %s')"
 git push -q origin main
 wait_for_build "$sha" main
 
-echo "== Building the AppImage"
-./build-appimage.sh >/dev/null
 img=dist/Atlas-x86_64.AppImage
-[ -s "$img" ] || { echo "No AppImage was built."; exit 1; }
+files=()
+if [ "$(uname)" = Linux ]; then
+  echo "== Building the AppImage"
+  ./build-appimage.sh >/dev/null
+  [ -s "$img" ] || { echo "No AppImage was built."; exit 1; }
+  files=("$img")
+else
+  echo "== Not on Linux: the tag's build makes the AppImage"
+fi
 
 echo "== Tagging and making the draft release"
 git tag "$tag" "$sha"
 git push -q origin "$tag"
-gh release create "$tag" "$img" --draft --title "Atlas $v" --notes-file "$notes" >/dev/null
+gh release create "$tag" ${files[@]+"${files[@]}"} --draft --title "Atlas $v" --notes-file "$notes" >/dev/null
 wait_for_build "$sha" "$tag"
 [ "$(gh release view "$tag" --json isDraft -q .isDraft)" = false ] || { echo "$tag is still a draft: see the build's publish job."; exit 1; }
 echo "Published: $(gh release view "$tag" --json url -q .url)"
 gh release view "$tag" --json assets -q '.assets[].name' | sed 's/^/  /'
 
+[ "$(uname)" = Linux ] || exit 0
 echo "== Installing it here"
 mkdir -p ~/Applications
 cp "$img" ~/Applications/.Atlas-new.AppImage && mv ~/Applications/.Atlas-new.AppImage ~/Applications/Atlas-x86_64.AppImage   # mv: the running one may be busy

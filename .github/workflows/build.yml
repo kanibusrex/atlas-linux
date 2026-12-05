@@ -1,5 +1,6 @@
-# Builds Atlas for Windows (an installer) and macOS (a disk image) on every push, checks the file work on
-# each, starts the app and takes pictures of it. A v* tag attaches both to that tag's draft release, then publishes it.
+# Builds Atlas for Windows (an installer), macOS (a disk image) and Linux (an AppImage) on every push, checks
+# the file work on Windows and macOS, starts the app and takes pictures of it. A v* tag attaches each to that
+# tag's draft release (the AppImage only if release.sh didn't already, from Linux), then publishes it.
 name: Build
 
 on:
@@ -136,11 +137,51 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: gh release upload "${{ github.ref_name }}" dist/Atlas-*-mac-arm64.dmg
 
+  # the AppImage, as build-appimage.sh makes it on Linux, so a release can be made from a Mac too
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Get appimagetool
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/appimagetool" https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
+          chmod +x "$RUNNER_TEMP/appimagetool"
+
+      - name: Build the AppImage
+        env:
+          APPIMAGETOOL: ${{ runner.temp }}/appimagetool
+          APPIMAGE_EXTRACT_AND_RUN: "1"   # no FUSE on the runner
+        run: ./build-appimage.sh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atlas-linux
+          path: dist/Atlas-x86_64.AppImage
+
+      # release.sh attaches its own when it is run on Linux; a release's file is never replaced
+      - name: Attach the AppImage to the release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # release.sh makes the draft just after pushing the tag: give it a moment
+          for _ in $(seq 1 24); do gh release view "${{ github.ref_name }}" >/dev/null 2>&1 && break; sleep 5; done
+          if gh release view "${{ github.ref_name }}" --json assets -q '.assets[].name' | grep -qxF Atlas-x86_64.AppImage; then
+            echo "The release already has its AppImage"
+          else
+            gh release upload "${{ github.ref_name }}" dist/Atlas-x86_64.AppImage
+          fi
+
   # A release is made as a draft (release.sh), so nobody is offered it before every system's file is on it;
-  # once both builds have attached theirs, and the AppImage is there, it goes out as the newest release.
+  # once every build has attached its file, it goes out as the newest release.
   publish:
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: [windows, mac]
+    needs: [windows, mac, linux]
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}
