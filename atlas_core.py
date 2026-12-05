@@ -699,10 +699,12 @@ PACES = {   # pace: (bytes written before a rest, the rest in seconds, a speed l
     "gentlest": (256 << 20, 45, 6 << 20),
 }
 CHUNK = 1 << 20
-SYNC_EVERY = 32 << 20      # written through to the share this often, on a network share
+SYNC_EVERY = 8 << 20       # written through to the share this often, on a network share (less to write again
+                           # when a write is turned down, and a router's share turns fewer down)
 RECONNECT_FOR = 600        # seconds to wait for a share that has dropped
 COOL_AFTER_DROP = 30       # and a rest once it is back, before writing to it again
-TRIES = 8                  # times one file is picked up again before it counts as failed
+TRIES = 8                  # times in a row one file is picked up again, with nothing more written through
+                           # in between, before it counts as failed
 
 
 def _nap(state, secs, phase=None):
@@ -814,7 +816,7 @@ def _copy_file(frm, tmp, state, pacer, slow):
     """Copies one file into tmp. On a share, a drop is waited out and the file picked up where it was.
     True when copied, False when stopped; raises OSError when it could not be copied."""
     done = good = 0          # bytes in tmp, and bytes known to be on the share (written through)
-    tries = 0
+    tries = progress = 0     # pick-ups in a row, and how far good had got at the last one
     while True:
         try:
             with open(frm, "rb") as fin, open(tmp, "r+b" if done else "wb") as fout:
@@ -823,6 +825,13 @@ def _copy_file(frm, tmp, state, pacer, slow):
                     fout.seek(done)
                     fin.seek(done)
                 unsynced = 0
+
+                def through():
+                    nonlocal good, unsynced
+                    _sync(fout)
+                    good, unsynced = done, 0
+                    if state.phase == "rewriting":
+                        state.phase, state.note = "copying", ""
                 while True:
                     while state.paused and not state.cancel:
                         time.sleep(0.15)
@@ -836,18 +845,26 @@ def _copy_file(frm, tmp, state, pacer, slow):
                     unsynced += len(buf)
                     state.bytes_done += len(buf)
                     if slow and unsynced >= SYNC_EVERY:
-                        _sync(fout)
-                        good, unsynced = done, 0
-                    if not pacer.wrote(len(buf), lambda: _sync(fout)):
+                        through()
+                    if not pacer.wrote(len(buf), through):
                         return False
                 if slow:
-                    _sync(fout)
+                    through()
             return True
         except OSError as e:
+            if good > progress:      # it got further since the last pick-up: a fresh start at counting
+                tries, progress = 0, good
             tries += 1
             if not slow or state.cancel or tries > TRIES:
                 raise
-            if not _wait_back(os.path.dirname(tmp), state, e):
+            folder = os.path.dirname(tmp)
+            if e.errno == errno.EBADF and _answers(folder, 5):
+                # The share is still there. macOS's smbfs says "Bad file descriptor" when the server turned
+                # down writes it had queued: some of what was written since the last write-through may not
+                # have reached the share (it can come back as other bytes), so that part is written again.
+                state.phase = "rewriting"
+                state.note = "The share turned down part of a write. Writing that part again..."
+            elif not _wait_back(folder, state, e):
                 if state.cancel:
                     return False
                 raise
