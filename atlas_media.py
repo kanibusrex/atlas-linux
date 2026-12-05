@@ -13,6 +13,7 @@ import shutil
 import struct
 import subprocess
 import sys
+import tempfile
 import zipfile
 
 IMAGES = {".jpg", ".jpeg", ".jpe", ".png", ".gif", ".webp", ".bmp", ".tif", ".tiff"}
@@ -245,6 +246,205 @@ def media_facts(path):
             continue
         rows.append([label, v[:4] if key == "date" and re.match(r"\d{4}-", v) else v])
     return {"rows": [r for r in rows if r[1]]}
+
+
+# ---- Converting a video to another format --------------------------------------------------------------------
+# Each format lists its ways of making it, fastest first, and the next is tried when one fails:
+#   copy   the streams as they are, into the new container (when they fit it: seconds, and no quality lost)
+#   chip   the graphics chip (Linux, VAAPI): decoding and encoding there, then only encoding there
+#   cpu    the processor
+# Each new file is written as "<name>.<ext>.part" and only gets its name once it is whole, so a stopped or
+# failed conversion leaves nothing behind.
+VAAPI_DEVICE = "/dev/dri/renderD128"
+_EVEN_CHIP = "w=trunc(iw/2)*2:h=trunc(ih/2)*2"           # H.264 wants an even width and height
+_EVEN = "scale=trunc(iw/2)*2:trunc(ih/2)*2"
+FORMATS = {
+    # ext: (container, video codecs a copy keeps, sound codecs a copy keeps)
+    # (MP4 and MOV only keep H.264: people pick them so the video plays everywhere, and HEVC or AV1 inside don't)
+    "mp4": ("mp4", {"h264"}, {"aac", "mp3"}),
+    "mov": ("mov", {"h264"}, {"aac", "pcm_s16le"}),
+    "mkv": ("matroska", None, None),                       # holds anything
+    "webm": ("webm", {"vp8", "vp9", "av1"}, {"opus", "vorbis"}),
+    "avi": ("avi", set(), set()),
+    "gif": ("gif", set(), set()),
+    "mp3": ("mp3", set(), {"mp3"}),
+}
+_vaapi_encoders = None
+
+
+def _chip(ffmpeg):
+    """The graphics chip's encoders ffmpeg can use here (none off Linux)."""
+    global _vaapi_encoders
+    if _vaapi_encoders is None:
+        _vaapi_encoders = set()
+        if sys.platform.startswith("linux") and os.path.exists(VAAPI_DEVICE):
+            try:
+                out = subprocess.run([ffmpeg, "-hide_banner", "-encoders"], capture_output=True, text=True, timeout=10,
+                                     stdin=subprocess.DEVNULL).stdout
+                _vaapi_encoders = set(re.findall(r"\b(\w+)_vaapi\b", out))
+            except (OSError, subprocess.SubprocessError):
+                pass
+    return _vaapi_encoders
+
+
+def _probe(path):
+    """Length in seconds, the first picture's and sound's codecs, and the picture's size and frame rate."""
+    info = {"length": 0.0, "video": "", "audio": "", "w": 0, "h": 0, "fps": 0.0}
+    exe = shutil.which("ffprobe")
+    if not exe:
+        return info
+    try:
+        r = subprocess.run([exe, "-v", "quiet", "-print_format", "json", "-show_format", "-show_streams", path],
+                           capture_output=True, text=True, timeout=20, stdin=subprocess.DEVNULL)
+        j = json.loads(r.stdout or "{}")
+    except (OSError, subprocess.SubprocessError, ValueError):
+        return info
+    info["length"] = float((j.get("format") or {}).get("duration") or 0)
+    for s in j.get("streams") or []:
+        if s.get("codec_type") == "video" and not info["video"] and not (s.get("disposition") or {}).get("attached_pic"):
+            info["video"] = s.get("codec_name") or ""
+            info["w"], info["h"] = int(s.get("width") or 0), int(s.get("height") or 0)
+            m = re.match(r"(\d+)/(\d+)", s.get("avg_frame_rate") or "")
+            info["fps"] = int(m.group(1)) / int(m.group(2)) if m and int(m.group(2)) else 0.0
+        elif s.get("codec_type") == "audio" and not info["audio"]:
+            info["audio"] = s.get("codec_name") or ""
+    return info
+
+
+def _ways(fmt, src, info, ffmpeg):
+    """[(name, arguments before the output file)] to try in turn for one file."""
+    container, keep_v, keep_a = FORMATS[fmt]
+    chip = _chip(ffmpeg)
+    i = ["-i", src]
+    full = ["-hwaccel", "vaapi", "-hwaccel_device", VAAPI_DEVICE, "-hwaccel_output_format", "vaapi", "-i", src]
+    upload = ["-vaapi_device", VAAPI_DEVICE, "-i", src]
+    sound = ["-map", "0:v:0", "-map", "0:a:0?"]
+    ways = []
+
+    if fmt == "mp3":
+        if info["audio"] == "mp3":
+            ways.append(("copy", i + ["-map", "0:a:0", "-c:a", "copy"]))
+        ways.append(("cpu", i + ["-map", "0:a:0", "-c:a", "libmp3lame", "-q:a", "2"]))
+        return ways
+    if fmt == "gif":
+        # a palette made from the video itself; 12 frames a second, at most 480 wide, which keeps it a sane size
+        return [("cpu", i + ["-map", "0:v:0", "-an", "-vf",
+                             "fps=12,scale='min(iw,480)':-2:flags=lanczos,split[a][b];[a]palettegen=stats_mode=diff[p];[b][p]paletteuse=dither=bayer"])]
+
+    v, a = info["video"], info["audio"]
+    if fmt == "mkv":
+        ways.append(("copy", i + ["-map", "0", "-c", "copy"]))
+    elif v in keep_v and (not a or a in keep_a):
+        ways.append(("copy", i + sound + ["-c", "copy"] + (["-movflags", "+faststart"] if container in ("mp4", "mov") else [])))
+
+    if fmt == "webm":
+        aud = ["-c:a", "libopus", "-b:a", "160k"]
+        if "vp8" in chip:
+            # the chip's VP8 takes a bit rate: about 0.1 bit a pixel a frame
+            rate = int(max(500e3, min(20e6, (info["w"] * info["h"] * (info["fps"] or 30) * 0.1) or 4e6)))
+            ways.append(("chip", full + sound + ["-vf", "scale_vaapi=format=nv12", "-c:v", "vp8_vaapi", "-b:v", str(rate)] + aud))
+            ways.append(("chip", upload + sound + ["-vf", "format=nv12,hwupload", "-c:v", "vp8_vaapi", "-b:v", str(rate)] + aud))
+        ways.append(("cpu", i + sound + ["-c:v", "libvpx-vp9", "-deadline", "realtime", "-cpu-used", "8", "-row-mt", "1",
+                                         "-b:v", "0", "-crf", "33"] + aud))
+        return ways
+    if fmt == "avi":
+        ways.append(("cpu", i + sound + ["-vf", _EVEN, "-c:v", "mpeg4", "-vtag", "xvid", "-q:v", "3",
+                                         "-c:a", "libmp3lame", "-q:a", "2"]))
+        return ways
+
+    # MP4, MOV, MKV: H.264 and AAC
+    aud = ["-c:a", "aac", "-b:a", "192k"] + (["-movflags", "+faststart"] if container in ("mp4", "mov") else [])
+    if "h264" in chip:
+        ways.append(("chip", full + sound + ["-vf", "scale_vaapi=" + _EVEN_CHIP + ":format=nv12", "-c:v", "h264_vaapi", "-qp", "21"] + aud))
+        ways.append(("chip", upload + sound + ["-vf", "format=nv12,hwupload,scale_vaapi=" + _EVEN_CHIP, "-c:v", "h264_vaapi", "-qp", "21"] + aud))
+    ways.append(("cpu", i + sound + ["-vf", _EVEN, "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p"] + aud))
+    return ways
+
+
+def _free_name(path, ext):
+    base = os.path.splitext(path)[0]
+    out, n = base + "." + ext, 2
+    while os.path.exists(out) or os.path.exists(out + ".part"):
+        out, n = "%s (%d).%s" % (base, n, ext), n + 1
+    return out
+
+
+def convert(paths, fmt, state):
+    """Converts each file in paths to fmt (a key of FORMATS), beside it, one at a time. Progress goes to the
+    page as {"kind": "convert", "index", "count", "name", "pct"}."""
+    fmt = str(fmt or "").lower().lstrip(".")
+    if fmt not in FORMATS:
+        raise RuntimeError("Atlas can't convert to " + (fmt or "that") + ".")
+    ffmpeg = shutil.which("ffmpeg")
+    if not ffmpeg:
+        raise RuntimeError("Converting videos needs ffmpeg, which is not installed.")
+    paths = [str(p) for p in paths or []]
+    made, failed = [], []
+    flags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+
+    def tell(i, name, pct):
+        if state is not None:
+            state.events.put({"kind": "convert", "index": i, "count": len(paths), "name": name, "pct": pct})
+
+    def stopped():
+        return bool(state and state.cancel)
+
+    for i, src in enumerate(paths):
+        if stopped():
+            break
+        name = os.path.basename(src)
+        tell(i, name, 0)
+        info = _probe(src)
+        if fmt == "mp3" and info["video"] and not info["audio"]:
+            failed.append({"name": name, "error": "it has no sound"})
+            continue
+        out = _free_name(src, fmt)
+        part = out + ".part"
+        err, ok = "", False
+        for _, way in _ways(fmt, src, info, ffmpeg):
+            if stopped():
+                break
+            cmd = [ffmpeg, "-hide_banner", "-nostdin", "-loglevel", "error", "-nostats", "-progress", "pipe:1", "-y"] + \
+                way + ["-f", FORMATS[fmt][0], part]
+            with tempfile.TemporaryFile() as log:
+                try:
+                    p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=log, stdin=subprocess.DEVNULL,
+                                         text=True, creationflags=flags)
+                except OSError as e:
+                    err = str(e)
+                    continue
+                for line in p.stdout:
+                    if stopped():
+                        p.kill()
+                        break
+                    if line.startswith("out_time_us=") and info["length"]:
+                        try:
+                            tell(i, name, max(0, min(99, int(int(line[12:]) / 1e6 / info["length"] * 100))))
+                        except ValueError:
+                            pass
+                p.wait()
+                log.seek(0)
+                err = log.read().decode("utf-8", "replace").strip()
+            if p.returncode == 0 and not stopped() and os.path.getsize(part) > 0:
+                os.replace(part, out)
+                made.append(os.path.basename(out))
+                tell(i, name, 100)
+                ok = True
+                break
+            try:
+                os.remove(part)
+            except OSError:
+                pass
+        if stopped():
+            try:
+                os.remove(part)
+            except OSError:
+                pass
+            break
+        if not ok:
+            last = (err.splitlines() or ["ffmpeg could not read it as a video."])[-1]
+            failed.append({"name": name, "error": re.sub(r"^\[[^\]]*\]\s*", "", last)[:200]})
+    return {"made": made, "failed": failed, "cancelled": stopped()}
 
 
 # ---- PDF ----------------------------------------------------------------------------------------------------

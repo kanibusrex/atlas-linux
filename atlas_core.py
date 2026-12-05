@@ -377,6 +377,11 @@ def media_facts(path):
     return atlas_media.facts(path)
 
 
+def convert(paths, fmt, state):
+    import atlas_media
+    return atlas_media.convert(paths, fmt, state)
+
+
 # ---- Recent files ------------------------------------------------------------------------------------
 def recent(limit=300):
     """The files opened lately (the system's own list: see recent_files in the system module), newest first:
@@ -1598,6 +1603,7 @@ OPS = {
     "rename": lambda a, state: rename_items(a.get("items")),
     "recent": lambda a, state: recent(),
     "media": lambda a, state: media_facts(str(a.get("path") or "")),
+    "convert": lambda a, state: convert(a.get("paths"), a.get("format"), state),
     "dupes": lambda a, state: duplicates(str(a.get("root") or ""), a.get("options"), state),
     "mklink": lambda a, state: make_links(a.get("paths"), str(a.get("dir") or "")),
     "mkdir": lambda a, state: new_folder(str(a.get("dir")), str(a.get("name"))),

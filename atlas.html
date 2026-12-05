@@ -4608,6 +4608,75 @@ html[data-glass] { background: transparent; }
     api("wallpaper", { path: p }).then(function () { toast("Set " + baseName(p) + " as the wallpaper.", { good: true }); }).catch(fail);
   }
 
+  /* ---- Converting videos to another format ------------------------------------------------------------ */
+  var CONVERT = [
+    ["mp4", "MP4", "plays everywhere: phones, Windows, Macs, web pages"],
+    ["mkv", "MKV", "keeps every sound track and subtitle; often done in seconds"],
+    ["mov", "MOV", "for Apple devices and video editors"],
+    ["webm", "WebM", "for web pages"],
+    ["avi", "AVI", "for older players and TVs"],
+    ["gif", "GIF", "a silent moving picture; best for short clips"],
+    ["mp3", "MP3", "only the sound"]
+  ];
+  var convertLast = "mp4";
+  // any video (and .web, a WebM whose name lost its "m")
+  function canConvert(e) { return !e.d && (kindOf(e) === "video" || extOf(e.n) === ".web"); }
+  function convertPick(t) {
+    var vids = selected(t).filter(canConvert);
+    if (!vids.length) { return; }
+    var same = function (f) { return vids.every(function (e) { return extOf(e.n) === "." + f; }); };
+    var first = CONVERT.filter(function (c) { return c[0] === convertLast && !same(c[0]); })[0] || CONVERT.filter(function (c) { return !same(c[0]); })[0];
+    dialog({ title: "Convert to\u2026", sub: vids.length > 1 ? plural(vids.length, "video") : vids[0].n, icon: "play",
+      body: CONVERT.map(function (c) {
+        var off = same(c[0]);
+        return "<label class='chk'" + (off ? " style='opacity:.45;cursor:default'" : "") + "><input type='radio' name='cvF' value='" + c[0] + "'" + (c === first ? " checked" : "") + (off ? " disabled" : "") +
+          "> <b style='min-width:46px;display:inline-block'>" + c[1] + "</b><span class='acsub'>" + esc(off ? "it is one already" : c[2]) + "</span></label>";
+      }).join("") + "<div class='hint' style='margin-top:4px'>The new file goes beside the old one, which is kept.</div>",
+      buttons: [{ label: "Cancel", value: null }, { label: "Convert", pri: true, read: function (s) { var c = s.querySelector("input[name=cvF]:checked"); return c ? c.value : null; } }]
+    }).then(function (f) {
+      if (!f) { return; }
+      convertLast = f;
+      var todo = vids.filter(function (e) { return extOf(e.n) !== "." + f; });
+      if (todo.length < vids.length) { toast("Leaving out " + plural(vids.length - todo.length, "video") + " that " + (vids.length - todo.length === 1 ? "is" : "are") + " " + f.toUpperCase() + " already.", { ms: 3000 }); }
+      convertRun(t, todo, f);
+    });
+  }
+  function convertRun(t, vids, fmt) {
+    var job, over = false, shown = true, F = fmt.toUpperCase();
+    var line = function (ev) {
+      return (vids.length > 1 ? (ev.index + 1) + " of " + vids.length + ": " : "") + ev.name + (ev.pct ? " \u2014 " + ev.pct + "%" : "");
+    };
+    var box = dialog({ title: "Converting to " + F, sub: vids.length > 1 ? plural(vids.length, "video") : vids[0].n, icon: "play",
+      body: "<div class='pv-note' id='cvLine' style='padding:14px 10px 4px'>Starting\u2026</div><div class='cp-bar' id='cvBar' style='margin:0 10px 6px'><i style='width:0%'></i></div>",
+      left: "<span class='lab'>Hide this to keep working; Atlas tells you when it's done.</span>",
+      buttons: [{ label: "Stop", value: "stop" }, { label: "Hide", value: "hide", pri: true }] });
+    box.then(function (v) {
+      shown = false;
+      if (v === "stop" && !over && job) { api("cancel", { job: job }).catch(function () { }); }
+    });
+    api("convert", { paths: vids.map(function (e) { return e.p; }), format: fmt }, function (ev) {
+      if (!shown || !openDialog) { return; }
+      var l = openDialog.querySelector("#cvLine"), b = openDialog.querySelector("#cvBar i");
+      if (l) { l.textContent = line(ev); }
+      if (b) { b.style.width = (((ev.index + ev.pct / 100) / ev.count) * 100).toFixed(1) + "%"; }
+    }).then(function (r) {
+      over = true;
+      if (shown) { closeDialogNow(); }
+      if (t.mode === "folder" && !inZip(t)) {
+        refresh(t, true);
+        if (r.made.length) { setTimeout(function () { selectNames(t, r.made); paintTab(t); }, 300); }
+      }
+      if (r.cancelled) { toast("Stopped converting" + (r.made.length ? " after " + plural(r.made.length, "video") : "") + ".", { ms: 4000 }); return; }
+      if (r.failed.length) {
+        toast((r.made.length ? "Made " + plural(r.made.length, F + " file") + ". " : "") + "Could not convert " + r.failed.map(function (f) { return f.name; }).join(", ") + ": " +
+          (/Invalid data|could not read/i.test(r.failed[0].error) ? "it isn't a video ffmpeg can read." : r.failed[0].error), { bad: true, ms: 9000 });
+        return;
+      }
+      toast(r.made.length === 1 ? "Made " + r.made[0] + "." : "Made " + plural(r.made.length, F + " file") + ".", { good: true });
+    }).catch(function (err) { over = true; if (shown) { closeDialogNow(); } fail(err); });
+    job = api.last;
+  }
+
   /* ---- Comparing two folders -------------------------------------------------------------------------- */
   var CMP = { onlyLeft: "Only on the left", onlyRight: "Only on the right", newerLeft: "Newer on the left", newerRight: "Newer on the right", different: "Different size, same time", kinds: "A file on one side, a folder on the other" };
   function compareFolders(left, right) {
@@ -4775,6 +4844,7 @@ html[data-glass] { background: transparent; }
         items.push({ label: "Run with PowerShell as administrator", icon: "play", run: function () { api("runps", { path: one.p, admin: true }).catch(fail); } });
       }
       if (LINUX && one && kindOf(one) === "image") { items.push({ label: "Set as wallpaper", icon: "pic", run: function () { setWallpaper(one.p); } }); }
+      if (!inZip(t) && sel.some(canConvert)) { items.push({ label: "Convert to\u2026", icon: "play", run: function () { convertPick(t); } }); }
       if (one && isZipFile(one)) {
         items.push({ label: "Look inside", icon: "folder", run: function () { openPath(t, one.p); } });
         items.push({ label: "Extract all", icon: "down", run: function () { extractAll(t, one.p); } });

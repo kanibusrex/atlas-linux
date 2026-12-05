@@ -32,6 +32,7 @@ Atlas began as a Windows file explorer (PowerShell + WebView2). This is its Linu
 - **What's using it**: which programs have a file, folder or drive open, with a button to end them.
 - **As administrator** (Linux): when your account isn't allowed to delete, rename, paste, make or change something, Atlas offers to do it through `pkexec`, after the password.
 - File hashes, folder comparison, zip creation, and "Set as wallpaper" for images (Omarchy).
+- **Convert videos**: right-click any video and choose **Convert to…** MP4, MKV, MOV, WebM, AVI, GIF or MP3 (sound only), one or many at once (`ffmpeg`). It copies the streams across when they already fit the new format (seconds, nothing lost), and on Linux uses the graphics chip (VAAPI) when it can.
 
 ![The Properties dialog: owner, group, and read, change and run permissions](docs/screenshots/properties.png)
 
@@ -96,6 +97,7 @@ Optional, for the features that use them:
 |---|---|
 | `libarchive` (bsdtar) | tar, 7z, rar and iso archives |
 | `ffmpegthumbnailer` | video thumbnails |
+| `ffmpeg` | video facts, and converting videos |
 | `poppler` | PDF previews |
 | `gvfs-smb`, `smbclient` | Windows/Samba shares, and listing a server's shares |
 | `gvfs-dnssd` | WebDAV |
