@@ -105,8 +105,8 @@ svg.ico { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: r
 #app.picking [data-a=mill], #app.picking [data-a=fav], #app.picking [data-a=filters], #app.picking [data-a=more], #app.picking [data-a=refresh], #app.picking [data-a=emptytrash] { display: none !important; }
 /* and only Name, Modified and Size (Folder too, when searching) */
 #app.picking .cols .cx, #app.picking .cols .ca { display: none; }
-#app.picking .cols { grid-template-columns: minmax(170px, 1fr) 150px 82px; }
-#app.picking .cols.srch { grid-template-columns: minmax(150px, 1fr) minmax(120px, .8fr) 150px 82px; }
+#app.picking .cols { grid-template-columns: minmax(170px, 1fr) 178px 82px; }
+#app.picking .cols.srch { grid-template-columns: minmax(150px, 1fr) minmax(120px, .8fr) 178px 82px; }
 @container (max-width: 700px) {
   #app.picking .cols { grid-template-columns: minmax(140px, 1fr) 76px; }
   #app.picking .cols.srch { grid-template-columns: minmax(120px, 1fr) minmax(90px, .7fr) 76px; }
@@ -192,7 +192,6 @@ svg.ico { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: r
 .mi:hover { background: var(--surface-2); color: var(--text); }
 .mi.on { background: var(--sel); color: var(--text); font-weight: 600; }
 .mi.on::after { content: ""; margin-left: auto; flex: none; width: 5px; height: 5px; border-top: 1.5px solid var(--muted); border-right: 1.5px solid var(--muted); transform: rotate(45deg); }
-.mi.on { margin-bottom: 3px; }
 .mi.here { background: color-mix(in srgb, var(--accent) 34%, transparent); box-shadow: inset 3px 0 0 var(--accent); }
 .mi.drop { background: var(--sel); box-shadow: inset 0 0 0 1px var(--accent); }
 .mnote { padding: 5px 7px; color: var(--muted); font-size: 11.5px; }
@@ -232,8 +231,8 @@ svg.ico { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: r
 .head button:hover { color: var(--text); }
 .head button.on { color: var(--text); }
 .head .r, .row .r { justify-content: flex-end; text-align: right; }
-.cols { grid-template-columns: minmax(170px, 1fr) 58px 48px 150px 82px; }
-.cols.srch { grid-template-columns: minmax(150px, 1fr) minmax(120px, .8fr) 58px 48px 150px 82px; }
+.cols { grid-template-columns: minmax(170px, 1fr) 58px 48px 178px 82px; }
+.cols.srch { grid-template-columns: minmax(150px, 1fr) minmax(120px, .8fr) 58px 48px 178px 82px; }
 /* the columns that fit: a narrower pane drops Modified, then Ext, then Age */
 @container (max-width: 700px) {
   .cols { grid-template-columns: minmax(140px, 1fr) 52px 46px 76px; }
@@ -1047,8 +1046,8 @@ html.atlas-default [data-winexp], html.linux [data-pv=access], html.linux [data-
 }
 
 /* ================================================================================================
-   Console: Atlas as a control room. Floating glass cards on a deep, softly lit backdrop with a faint
-   dot grid; pills for the tools; one glowing accent; big, light numbers. Every colour still comes from
+   Console: Atlas as a control room. Floating glass cards on a deep, softly lit backdrop;
+   pills for the tools; one glowing accent; big, light numbers. Every colour still comes from
    the theme, and nothing here moves on its own (an endless animation costs a slow PC a lot).
    ================================================================================================ */
 :root {
@@ -1079,14 +1078,13 @@ html.atlas-default [data-winexp], html.linux [data-pv=access], html.linux [data-
   --c-glow: color-mix(in srgb, var(--accent) 30%, transparent);
   --c-acc-hi: var(--accent);
 }
-/* the backdrop: a deep version of the theme's background, lit from above, with a dot grid over it */
+/* the backdrop: a deep version of the theme's background, lit from above */
 body {
   background:
     radial-gradient(70% 55% at 55% -12%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 70%),
     radial-gradient(45% 45% at -5% 105%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 70%),
     var(--c-deep);
 }
-#app { background-image: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--text) 7%, transparent) 1px, transparent 1.5px); background-size: 22px 22px; }
 /* Smoke: no backdrop of its own; the desktop behind the window, under a light smoky tint (darker at the
    bottom), with the cards as darker smoked glass over it. Text gets a faint shadow, so it reads over any
    wallpaper. Until Atlas restarts see-through (glass-wait), a plain deep backdrop stands in. */
@@ -1171,15 +1169,14 @@ html[data-glass] { background: transparent; }
 .row { border-radius: 10px; margin: 0 8px; }
 .row:hover { background: color-mix(in srgb, var(--text) 4.5%, transparent); }
 .row.sel, [data-look="bold"] .row.sel { background: linear-gradient(90deg, color-mix(in srgb, var(--c-sel) 26%, transparent) 0%, color-mix(in srgb, var(--c-sel) 7%, transparent) 75%, transparent 100%);
-  box-shadow: inset 3px 0 0 var(--c-sel), inset 0 0 0 1px color-mix(in srgb, var(--c-sel) 26%, transparent); }
-.row.sel.focus { box-shadow: inset 3px 0 0 var(--c-sel), inset 0 0 0 1px color-mix(in srgb, var(--c-sel) 50%, transparent); }
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-sel) 24%, transparent); }
+.row.sel.focus { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-sel) 42%, transparent); }
 .row.focus { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-sel) 45%, transparent); }
 .tile { border-radius: 14px; }
 .tile.sel, [data-look="bold"] .tile.sel { background: color-mix(in srgb, var(--c-sel) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-sel) 40%, transparent), 0 0 22px -8px color-mix(in srgb, var(--c-sel) 45%, transparent); }
 .row.drop, .tile.drop, .sitem.drop, .mi.drop { box-shadow: inset 0 0 0 1px var(--c-sel), 0 0 0 3px color-mix(in srgb, var(--c-sel) 15%, transparent); }
 .btn.pri, .btn.sm.pri { color: var(--c-on-acc); }
 .ritem.on svg, .ritem .badge { color: var(--c-on-acc); }
-.age.a0 { box-shadow: 0 0 10px -2px color-mix(in srgb, var(--ok) 45%, transparent); }
 .status { height: 30px; padding: 0 16px; }
 
 /* the preview: a big title, an orb for an icon, facts as small capitals */
@@ -1255,6 +1252,22 @@ html[data-glass] { background: transparent; }
 .menu, .dlg, .pal { border-color: var(--c-hair); }
 .chip { border-color: var(--c-hair); }
 .chip.on { box-shadow: 0 0 12px -4px var(--c-glow); }
+.pal-foot { justify-content: space-between; white-space: nowrap; overflow: hidden; }
+
+/* small things: quieter lines between sections, text and icons on one line, hints dimmer than what's typed */
+:root { --divider: linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--accent) 16%, var(--c-hair)) 25%, color-mix(in srgb, var(--accent) 34%, var(--c-hair)) 50%, color-mix(in srgb, var(--accent) 16%, var(--c-hair)) 75%, transparent 100%); }
+.menu hr, .menu .mh ~ .mh::before { background: var(--c-hair); }
+input::placeholder { color: var(--muted); opacity: 1; }
+.tabs:not(.ovf) .tsc { display: none; }   /* the arrows and the list of tabs: only when the tabs do not all fit */
+.csep { display: inline-flex; align-items: center; }
+.crumb > svg { display: block; }
+.mill { padding: 0 4px; }
+.qgrid, .dgrid { gap: 9px; }
+.pv-facts { column-gap: 0; }
+.pv-facts dt { padding-right: 12px; }
+.pv-facts dd { padding-right: 14px; }
+.preview:not(.dock) .pv-body:has(> .pv-none:only-child) { display: grid; place-items: center; }
+.empty.wait { animation: fade .2s .15s var(--ease) both; }   /* a folder that opens at once never shows it */
 </style>
 </head>
 <body>
@@ -1759,7 +1772,7 @@ html[data-glass] { background: transparent; }
     tabSeq += 1;
     return { id: tabSeq, path: path || "", hist: [path || ""], hi: 0, view: "details", sort: { key: "name", dir: 1 },
       mode: "folder", entries: [], loading: false, error: "", sel: new Set(), anchor: -1, focus: -1, filter: "",
-      f: { type: "", when: "", size: "", ext: "" }, chips: false, search: null, space: null, sizes: {}, scroll: 0, viewCache: null };
+      f: { type: "", when: "", size: "", ext: "" }, chips: false, search: null, space: null, sizes: {}, scroll: 0, places: new Map(), viewCache: null };
   }
   function makePane(saved) {
     var p = { tabs: [], active: 0, el: null };
@@ -1903,6 +1916,12 @@ html[data-glass] { background: transparent; }
     if (path && /^[A-Za-z]:$/.test(path)) { path += "\\"; }
     stopJobs(t);
     var same = samePath(path, t.path) && t.mode === "folder";
+    // where this folder was left (how far down, what was selected), for coming back to it
+    if (!same && !o.keep && t.mode === "folder" && t.path && !t.loading) {
+      if (t.places.size > 60) { t.places.delete(t.places.keys().next().value); }
+      t.places.set(trimSlash(t.path), { scroll: t.scroll, sel: t.sel.size === 1 && !t.filter ? baseName(Array.from(t.sel)[0]) : "" });
+    }
+    var place = o.back ? t.places.get(trimSlash(path)) : null;
     if (!o.replace && !o.keep && !same) {
       t.hist = t.hist.slice(0, t.hi + 1);
       t.hist.push(path);
@@ -1923,8 +1942,12 @@ html[data-glass] { background: transparent; }
     // without "Opening..." or a spinner flashing up meanwhile
     t.quietLoad = !!o.keep && same && t.entries.length > 0;
     var ticket = (t.ticket = (t.ticket || 0) + 1);
-    var slow = t.quietLoad ? 0 : setTimeout(function () { if (t.ticket === ticket && t.loading) { paintTab(t); } }, 180);
-    if (!o.keep) { paintTab(t); }
+    // most folders are read in a moment: what's shown stays put until then, and only a slow one says "Opening..."
+    var slow = t.quietLoad ? 0 : setTimeout(function () {
+      if (t.ticket !== ticket || !t.loading) { return; }
+      if (!same && !o.keep) { t.entries = []; t.viewCache = null; }
+      paintTab(t);
+    }, 150);
     return api("list", { path: path }).then(function (r) {
       clearTimeout(slow);
       if (t.ticket !== ticket) { return; }
@@ -1938,7 +1961,9 @@ html[data-glass] { background: transparent; }
         if (t.isTrash) { t.entries.forEach(function (e) { if (e.x) { e.m = e.x; } }); }
         t.zip = r.zip ? { zip: r.zip, inner: r.inner || "" } : null;
         if (r.path && !samePath(r.path, t.path)) { t.path = r.path; t.hist[t.hi] = r.path; }
+        if (!same && !o.keep) { t.scroll = place ? place.scroll : 0; }
         if (o.select) { selectNames(t, o.select); }
+        else if (place && place.sel && t.entries.some(function (e) { return e.n === place.sel; })) { selectNames(t, [place.sel]); }
       }
       t.viewCache = null;
       if (!t.error) { remember(t.path); }
@@ -1979,17 +2004,17 @@ html[data-glass] { background: transparent; }
     var v = viewOf(t);
     var i = v.findIndex(function (e) { return e.p && t.sel.has(e.p); });
     t.focus = i; t.anchor = i;
-    t.scrollTo = i;
+    t.scrollTo = i; t.scrollMid = true;
   }
-  function goBack(t) { if (t.mode !== "folder" && !isRecent(t)) { openPath(t, t.path, { keep: true, replace: true }); return; } if (t.hi > 0) { t.hi--; openPath(t, t.hist[t.hi], { replace: true, select: [] }); } }
-  function goFwd(t) { if (t.hi < t.hist.length - 1) { t.hi++; openPath(t, t.hist[t.hi], { replace: true }); } }
+  function goBack(t) { if (t.mode !== "folder" && !isRecent(t)) { openPath(t, t.path, { keep: true, replace: true }); return; } if (t.hi > 0) { t.hi--; openPath(t, t.hist[t.hi], { replace: true, back: true }); } }
+  function goFwd(t) { if (t.hi < t.hist.length - 1) { t.hi++; openPath(t, t.hist[t.hi], { replace: true, back: true }); } }
   function goUp(t) {
     if (isRecent(t)) { openPath(t, ""); return; }
     if (t.mode !== "folder") { openPath(t, t.path, { keep: true, replace: true }); return; }
     var up = parentOf(t.path);
     if (up === null || t.isTrash) { return; }
     var from = baseName(t.path);
-    openPath(t, up, { select: [from] });
+    openPath(t, up, { select: [from], back: true });
   }
 
   /* ---- Watching open folders ----------------------------------------------------------------------- */
@@ -2267,6 +2292,13 @@ html[data-glass] { background: transparent; }
     var sig = cols.map(function (c) { return c.path + "|" + (c.dirs ? c.dirs.length : "-") + "|" + (c.next || ""); }).join("/") + "|" + S.hidden + "|" + n;
     if (sig === box._sig) { return; }
     box._sig = sig;
+    // where each column was scrolled to, kept while the column is here (also while it reads its folder again)
+    var was = box._tops || {}, tops = box._tops = {};
+    box.querySelectorAll(".mcol").forEach(function (col) { var c = col.getAttribute("data-col"), y = col.scrollTop;
+      // (zoomed, it reads back a fraction less than was set: taken as unmoved, or the column would creep up)
+      if (col.querySelector(".mi") && !(Math.abs(was[c] - y) < 2)) { was[c] = y; }
+    });
+    cols.forEach(function (c) { if (was[c.path] !== undefined) { tops[c.path] = was[c.path]; } });
     var fsvg = "<span class='fi'>" + folderSvg() + "</span>";
     var later = [];
     box.innerHTML = cols.map(function (c, k) {
@@ -2274,31 +2306,44 @@ html[data-glass] { background: transparent; }
       if (!c.dirs) { body = "<div class='mnote'><span class='spin' style='display:inline-block;width:12px;height:12px'></span></div>"; }
       else {
         var list = c.dirs.filter(function (e) { return S.hidden || !isHidden(e); }).map(function (e) { return e.n; }).sort(millColl.compare);
-        // the folder on the way to here goes to the top of its column
-        if (c.next) { var nb = baseName(c.next); list = [nb].concat(list.filter(function (x) { return x.toLowerCase() !== nb.toLowerCase(); })); }
+        // the folder on the way to here stays in its place in the list (put in if the list leaves it out, as a hidden one)
+        var at = -1;
+        if (c.next) {
+          var isNext = function (x) { return samePath(join(c.path, x), c.next); };
+          at = list.findIndex(isNext);
+          if (at < 0) { list = list.concat(baseName(c.next)).sort(millColl.compare); at = list.findIndex(isNext); }
+        }
         var item = function (nm) {
           var full = join(c.path, nm), on = c.next && samePath(full, c.next), here = on && samePath(full, t.path);
           return "<button class='mi" + (on ? " on" : "") + (here ? " here" : "") + "' data-go='" + esc(full) + "' title='" + esc(full) + "' draggable='false'>" + fsvg + "<span>" + esc(nm) + "</span></button>";
         };
         // a folder of hundreds of folders: the first ones now, the rest as the column is scrolled to them
         // (their room kept by .mrest, so the scroll bar is as it will be); making them all took a quarter second
-        if (list.length > MILL_FIRST) { later[k] = { left: list.slice(MILL_FIRST), item: item }; list = list.slice(0, MILL_FIRST); }
+        var first = Math.max(MILL_FIRST, at + 21);   // as far as the marked folder and a column's height past it
+        if (list.length > first) { later[k] = { left: list.slice(first), item: item }; list = list.slice(0, first); }
         body = list.length ? list.map(item).join("") + (later[k] ? "<div class='mrest'></div>" : "") :
           "<div class='mnote'>" + esc(c.err ? "Can't open: " + c.err : c.last ? "No folders inside" : "No folders") + "</div>";
       }
       return "<div class='mcol' data-col='" + esc(c.path) + "' title=''>" + body + "</div>";
     }).join("");
     box.querySelectorAll(".mcol").forEach(function (col, k) {
-      col.scrollTop = 0;
       col._more = null;
       if (later[k]) { millLater(col, later[k].left, later[k].item); }
+      col.scrollTop = tops[cols[k].path] || 0;
+      // the marked folder is always in sight: left where it was clicked, or else brought to the middle
+      var on = col.querySelector(".mi.on");
+      if (on) {
+        var a = on.getBoundingClientRect(), b = col.getBoundingClientRect();
+        if (a.top < b.top || a.bottom > b.bottom) { col.scrollTop += (a.top + a.bottom - b.top - b.bottom) / 2; }
+      }
     });
   }
   var MILL_FIRST = 40;
   function millLater(col, left, item) {
     var rest = col.querySelector(".mrest"), b = col.querySelectorAll(".mi:not(.on)");
     // one folder's height, as drawn (rows, not a guess, so the kept room is exactly theirs)
-    var pitch = b.length > 1 ? b[1].getBoundingClientRect().top - b[0].getBoundingClientRect().top : 0;
+    // (the last two: the marked folder, left out of b, is never between them)
+    var z = b.length - 1, pitch = z > 0 ? b[z].getBoundingClientRect().top - b[z - 1].getBoundingClientRect().top : 0;
     if (!rest || !(pitch > 0)) { rest && rest.insertAdjacentHTML("beforebegin", left.map(item).join("")); rest && rest.remove(); return; }
     rest.style.height = left.length * pitch + "px";
     col._more = function (all) {
@@ -2477,7 +2522,7 @@ html[data-glass] { background: transparent; }
       list.lastElementChild._h = html;
     };
     if (t.loading && !t.entries.length) {
-      notice("<div class='empty'><div class='box'><div class='spin' style='margin:0 auto 12px;width:22px;height:22px'></div><p>Opening " + esc(baseName(t.path)) + "\u2026</p></div></div>");
+      notice("<div class='empty wait'><div class='box'><div class='spin' style='margin:0 auto 12px;width:22px;height:22px'></div><p>Opening " + esc(baseName(t.path)) + "\u2026</p></div></div>");
       return;
     }
     if (t.error) {
@@ -2493,11 +2538,13 @@ html[data-glass] { background: transparent; }
       return;
     }
     if (old) { old.remove(); }
+    // its full height first, or a place far down can't be scrolled to yet
+    if (reset) { spacer.style.height = (t.view === "grid" ? Math.ceil(v.length / gridCols(list)) * TILE_H + 20 : v.length * ROW + 8) + "px"; }
     /* only when it's really somewhere else (another tab, a folder opened again): writing back the position
        just read loses a fraction of a pixel at a zoom like 1.15, so a folder refreshing over and over (a
        file growing) crept up a little each time */
     if (reset && Math.abs(list.scrollTop - (t.scroll || 0)) >= 1) { list.scrollTop = t.scroll || 0; }
-    if (t.scrollTo != null && t.scrollTo >= 0) { ensureVisible(i, t.scrollTo); t.scrollTo = null; }
+    if (t.scrollTo != null && t.scrollTo >= 0) { ensureVisible(i, t.scrollTo, t.scrollMid); t.scrollTo = null; t.scrollMid = false; }
     var H = list.clientHeight || 600, top = list.scrollTop;
     var html = [];
     if (t.view === "grid") {
@@ -2653,12 +2700,14 @@ html[data-glass] { background: transparent; }
     });
     if (t.focus >= 0 && !seen) { paintList(i); }
   }
-  function ensureVisible(i, n) {
+  // (mid: brought to the middle when it's out of sight, as for a folder just come out of)
+  function ensureVisible(i, n, mid) {
     var p = panes[i], t = tabOf(p), list = p.el.querySelector(".list");
     var H = list.clientHeight, y, h;
     if (t.view === "grid") { var cols = gridCols(list); y = 10 + Math.floor(n / cols) * TILE_H; h = TILE_H; }
     else { y = n * ROW + 4; h = ROW; }
-    if (y < list.scrollTop) { list.scrollTop = y - 4; }
+    if (mid && (y < list.scrollTop || y + h > list.scrollTop + H)) { list.scrollTop = y - (H - h) / 2; }
+    else if (y < list.scrollTop) { list.scrollTop = y - 4; }
     else if (y + h > list.scrollTop + H) { list.scrollTop = y + h - H + 6; }
   }
 
@@ -5581,7 +5630,7 @@ html[data-glass] { background: transparent; }
     var s = D.createElement("div");
     s.className = "scrim"; s.id = "palette";
     s.innerHTML = "<div class='pal'><input placeholder='Type a folder, a path, or something to do' spellcheck='false' aria-label='Go to'><div class='pal-list'></div>" +
-      "<div class='pal-foot'><span>" + (LINUX ? "Paths, ~ and $HOME work too" : "Paths, %APPDATA% and shell:startup work too") + "</span><span>\u2191\u2193 to choose</span><span>Enter to go</span><span>Ctrl+Enter in a new tab</span><span>Esc to close</span></div></div>";
+      "<div class='pal-foot'><span>" + (LINUX ? "Paths and ~ work too" : "Paths, %APPDATA% and shell:startup work too") + "</span><span>\u2191\u2193 choose</span><span>Enter go</span><span>Ctrl+Enter new tab</span><span>Esc close</span></div></div>";
     D.body.appendChild(s);
     var inp = s.querySelector("input"), box = s.querySelector(".pal-list");
     var all = commands(), shown = [], hot = 0;
