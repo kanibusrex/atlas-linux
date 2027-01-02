@@ -60,7 +60,7 @@ else:
 
 import webview  # noqa: E402
 
-VERSION = "1.6.0"
+VERSION = "1.6.1"
 DATA_DIR = desktop.DATA_DIR
 PAGE = os.path.join(HERE, "atlas.html")
 BG = "#1a1b1e"
@@ -75,9 +75,13 @@ BRIDGE = r"""
 window.__atlasLinux = %(linux)s;
 window.__atlasSystem = %(system)s;
 window.__atlasRes = %(res)s;
+window.__atlasOmarchy = %(omarchy)s;
 (function () {
   var listeners = [], waiting = [];
+  // on Linux the window listens from the start; elsewhere pywebview has to finish setting up first
+  var straight = %(straight)s && window.webkit && webkit.messageHandlers && webkit.messageHandlers.jsBridge;
   function send(s) {
+    if (straight) { straight.postMessage(JSON.stringify({ atlas: s })); return; }
     var api = window.pywebview && window.pywebview.api;
     if (api && api.post) { api.post(s); } else { waiting.push(s); }
   }
@@ -354,7 +358,8 @@ class Host:
             # handed over as one string the page reads with JSON.parse: a big folder's listing is a megabyte,
             # which WebKit reads three times as fast that way as it does the same written out as script
             try:
-                self.window.run_js("window.__atlasRecvJ && window.__atlasRecvJ(" + json.dumps("[" + ",".join(items) + "]") + ");")
+                run = self.desktop.run_js if getattr(self.desktop, "direct", False) else self.window.run_js
+                run("window.__atlasRecvJ && window.__atlasRecvJ(" + json.dumps("[" + ",".join(items) + "]") + ");")
             except Exception:
                 pass
 
@@ -828,11 +833,16 @@ class Handler(http.server.BaseHTTPRequestHandler):
             return self.send_error(404)
         self.send_error(404)
 
+    @staticmethod
+    def direct(host):
+        return bool(getattr(host.desktop, "direct", False))
+
     def page(self, host):
         with open(PAGE, "rb") as f:
             data = f.read()
         # the page's paths are /-separated everywhere but Windows (its "Linux" mode is macOS's too)
         js = BRIDGE % {"linux": "true" if desktop.SYSTEM != "windows" else "false", "system": to_json(desktop.SYSTEM), "res": to_json(host.base),
+                       "straight": "true" if self.direct(host) else "false", "omarchy": to_json(host.desktop.first_palette()).replace("</", "<\\/"),
                        "saved": to_json(host.saved).replace("</", "<\\/")}
         tag = b"<head>"
         i = data.find(tag)

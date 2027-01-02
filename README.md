@@ -150,6 +150,7 @@ To release, bump `VERSION` in `atlas.py`, commit, and run `./release.sh notes.md
 | File | What it is |
 |---|---|
 | `atlas.py` | The window (pywebview), the bridge the page talks to, the copy queue, and the local server for previews, icons and thumbnails |
+| `atlas_start.py`, `atlas_warm.py` | What the AppImage runs: on Linux, WebKit starts up beside Python's own imports, for a quicker start |
 | `atlas_linux.py` | What Atlas asks of the Linux desktop: drives and shares through GVFS, the clipboard, icons, Open with, D-Bus, the Omarchy theme |
 | `atlas_core.py` | File operations that work the same everywhere: listing, search, copy, rename, archives, hashes, permissions |
 | `atlas_core_linux.py` | File work that is Linux's own: drives, GVFS network places, the Trash, what's using a file, the wallpaper |

@@ -6,12 +6,14 @@ thread, the one pywebview's window runs on: requests from the page are handed to
 The same few names (Desktop, DATA_DIR, CACHE_DIR, SYSTEM) are what a desktop for macOS or Windows gives.
 """
 
+import json
 import os
 import re
 import shutil
 import sqlite3
 import subprocess
 import threading
+import traceback
 import urllib.parse
 
 import gi
@@ -135,6 +137,7 @@ class Desktop:
         self.questions, self.qseq = {}, 0
         self.vmon = None
         self.vols_t = 0
+        self.direct, self.heard = False, threading.Event()   # see attach
 
     # ---- GTK's thread ---------------------------------------------------------------------------------
     def call_main(self, fn, *a):
@@ -164,6 +167,10 @@ class Desktop:
 
     # ---- Starting up: before the window, and once it is made ------------------------------------------
     def start(self):
+        # Omarchy's colours and font take a moment to ask for: asked for now, they go out with the page
+        self.first_pal = []
+        self.pal_thread = threading.Thread(target=lambda: self.first_pal.append(omarchy_palette()), daemon=True)
+        self.pal_thread.start()
         if not self.host.pick and not self.host.extra:
             # only the Atlas that is running answers; see hand_over
             Gio.bus_own_name(Gio.BusType.SESSION, APP_ID, Gio.BusNameOwnerFlags.NONE,
@@ -191,6 +198,14 @@ class Desktop:
             self.vmon.connect(sig, self.on_volumes)
         Gtk.Settings.get_default().props.gtk_application_prefer_dark_theme = bool(self.host.prefs.get("Dark", True))
 
+    def first_palette(self):
+        """Omarchy's colours, for the page's first paint (None: the page asks for them itself)."""
+        pal, self.first_pal = self.first_pal, []   # once: a page loaded again asks, as the theme may have changed
+        if self.pal_thread:
+            self.pal_thread.join(1)
+            self.pal_thread = None
+        return pal[0] if pal else None
+
     def mount_clouds(self):
         import atlas_cloud
         if atlas_cloud.accounts():
@@ -204,6 +219,16 @@ class Desktop:
         if not bv:
             return
         self.view, self.gtkwin = bv.webview, bv.window
+        # Messages both ways, straight between the page and Atlas. pywebview's own way is ready only once the page
+        # has loaded in full, and the folder would wait for that. Its messages still go to it.
+        try:
+            man = self.view.get_user_content_manager()
+            man.disconnect_by_func(bv.on_js_bridge_call)
+            man.connect("script-message-received", self.on_page_message, bv.on_js_bridge_call)
+            self.direct = True
+        except Exception:   # (a pywebview that does it some other way: then its own way it is)
+            if os.environ.get("ATLAS_DEBUG"):
+                traceback.print_exc()
         # how big everything is drawn: a little bigger than the page's own sizes by default, Ctrl+= and Ctrl+- change it
         self.view.set_zoom_level(float(self.host.prefs.get("Zoom", 1.15)))
         st = self.view.get_settings()
@@ -213,6 +238,25 @@ class Desktop:
         self.view.connect("decide-policy", self.on_policy)
         self.view.connect("create", lambda *a: None)
         self.gtkwin.connect("window-state-event", self.on_state)
+
+    def on_page_message(self, manager, message, pywebviews):
+        body = json.loads(message.get_js_value().to_string())
+        if isinstance(body, dict) and "atlas" in body:
+            self.heard.set()
+            self.host.on_message(body["atlas"])
+        else:
+            pywebviews(manager, message)
+
+    def run_js(self, script):
+        """Runs script in the page, and waits until it has (so what comes meanwhile goes together, next)."""
+        self.heard.wait()   # the page is there once it has asked for something
+        done = threading.Event()
+
+        def run():
+            self.view.evaluate_javascript(script, -1, None, None, None, lambda *_a: done.set())
+            return False
+        GLib.idle_add(run)
+        done.wait(20)
 
     # ---- Only Atlas's own page: anything else opens in the usual browser --------------------------------
     def on_policy(self, _view, decision, _kind):

@@ -1,11 +1,20 @@
 #!/bin/sh
 # Atlas AppImage entry point: the system's Python, GTK 3 and WebKitGTK 4.1 run the bundled app
 HERE="$(dirname "$(readlink -f "$0")")"
-if ! python3 -c 'import gi; gi.require_version("WebKit2", "4.1")' 2>/dev/null; then
+# (asking Python takes a while on a slow PC, so only when the files it would find aren't in their usual places)
+found=""
+for d in /usr/lib/girepository-1.0 /usr/lib64/girepository-1.0 /usr/lib/*/girepository-1.0; do
+  [ -e "$d/WebKit2-4.1.typelib" ] && found=1
+done
+for d in /usr/lib/python3*/site-packages/gi /usr/lib64/python3*/site-packages/gi /usr/lib/python3/dist-packages/gi; do
+  [ -d "$d" ] && found="${found}2"
+done
+case "$found" in 12*) ok=1 ;; *) ok="" ;; esac
+if [ -z "$ok" ] && ! python3 -c 'import gi; gi.require_version("WebKit2", "4.1")' 2>/dev/null; then
   msg="Atlas needs python-gobject and webkit2gtk-4.1:  sudo pacman -S python-gobject webkit2gtk-4.1"
   command -v notify-send >/dev/null && notify-send "Atlas" "$msg"
   echo "$msg" >&2; exit 1
 fi
 # started by D-Bus as the file picker other apps use (install.sh --picker)
 [ "$1" = "--portal" ] && exec python3 -I "$HERE/usr/share/atlas/atlas_portal.py"
-exec python3 -I "$HERE/usr/share/atlas/atlas.py" "$@"
+exec python3 -I "$HERE/usr/share/atlas/atlas_start.py" "$@"

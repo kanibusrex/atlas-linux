@@ -145,6 +145,9 @@ class Desktop(Worker):
         return out.get("v")
 
     # ---- Starting up: before the window, and once it is made ------------------------------------------
+    def first_palette(self):
+        return None   # (Omarchy is Linux's)
+
     def start(self):
         self.start_worker()
         if not self.host.pick and not self.host.extra:

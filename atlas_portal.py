@@ -196,7 +196,7 @@ class Portal:
 
     def spawn(self, handle, method, pick, filters, options, invocation):
         try:
-            proc = Gio.Subprocess.new([sys.executable, "-I", os.path.join(HERE, "atlas.py"), "--pick", json.dumps(pick)],
+            proc = Gio.Subprocess.new([sys.executable, "-I", os.path.join(HERE, "atlas_start.py"), "--pick", json.dumps(pick)],
                                       Gio.SubprocessFlags.STDOUT_PIPE)
         except GLib.Error as e:
             log("could not start Atlas:", e.message)
