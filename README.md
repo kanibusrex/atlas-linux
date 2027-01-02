@@ -15,12 +15,13 @@ Atlas began as a Windows file explorer (PowerShell + WebView2). This is its Linu
 - **Details or tiles view**, sorting by name, type, age, date or size, and quick filters by kind, age and size.
 - **Search** below the current folder (Enter in the filter box), with wildcards — by name, or **inside files**: text, code, PDFs, Word, Excel, PowerPoint, OpenDocument and EPUB (fast with `ripgrep`; PDFs need `poppler`). Each match shows the words around it.
 - **Recent**: the files you opened lately, in Atlas or any other app, newest first.
-- **Go to (Ctrl+K)**: a command palette for every folder, drive, tab and action.
-- **Favourites and groups** in the side bar, and your recent folders.
+- **Go to (Ctrl+K)**: a command palette for every folder, drive, tab and action. **F1** lists the keyboard shortcuts.
+- **Favourites and groups** in the side bar, and your recent folders. Its sections fold, and its edge drags to make it wider.
 - **What's taking up space**: folder sizes, largest first.
 - **Find duplicate files**: the same contents in more than one place, compared byte for byte, with the copies to let go of ticked for you.
 
 ### Files
+- **A command bar** with what you can do to the selected items: new folder, cut, copy, paste, rename, delete, and copy or move across to the other pane.
 - Copy and move with a queue you can pause, with progress and speed.
 - **Drag and drop with other apps**: drag files out into a browser, a chat or another file manager, or drop them in from anywhere.
 - **Duplicate** (Ctrl+Shift+D), **Create a link**, and **Allow running as a program** for a downloaded AppImage or script.

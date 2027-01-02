@@ -172,14 +172,6 @@ svg.ico { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: r
 .find .fx { position: absolute; right: 3px; top: 3px; }
 .find .fx.ib { width: 24px; height: 24px; }
 .sep { width: 1px; height: 22px; background: var(--line); margin: 0 2px; flex: none; }
-.ttl { display: flex; align-items: center; gap: 2px; padding: 6px 8px 4px 14px; min-height: 42px; }
-.ttl h2 { margin: 0; display: flex; align-items: center; gap: 9px; min-width: 0; font-size: 19px; font-weight: 650; letter-spacing: -.01em; color: var(--accent); white-space: nowrap; }
-[data-theme="graphitedk"] .ttl h2, [data-theme="midnight"] .ttl h2, [data-theme="spruce"] .ttl h2, [data-theme="aubergine"] .ttl h2 { color: color-mix(in srgb, var(--accent) 88%, #fff); }
-.ttl h2 .tn { overflow: hidden; text-overflow: ellipsis; }
-.ttl h2 .fi, .ttl h2 .fi svg, .ttl h2 > .ico { width: 20px; height: 20px; }
-.ttl .tsub { color: var(--muted); font-size: 12px; white-space: nowrap; margin: 3px 0 0 8px; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-.ttl .grow { flex: 1; min-width: 8px; }
-.ttl .ib { width: 26px; height: 26px; }
 /* columns of folders above the list: where you are, one column per folder on the way */
 .mill { display: flex; height: var(--millh, 136px); flex: 0 1 var(--millh, 136px); min-height: 60px; border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent); background: color-mix(in srgb, var(--surface) 70%, var(--bg)); overflow: hidden; }
 .mcol { flex: 1 1 0; min-width: 0; max-width: 300px; overflow-y: auto; overflow-x: hidden; padding: 4px; border-right: 1px solid color-mix(in srgb, var(--line) 45%, transparent); }
@@ -196,7 +188,6 @@ svg.ico { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: r
 .mi.drop { background: var(--sel); box-shadow: inset 0 0 0 1px var(--accent); }
 .mnote { padding: 5px 7px; color: var(--muted); font-size: 11.5px; }
 .ib.on.mt { background: transparent; color: var(--accent); }
-@container (max-width: 520px) { .ttl [data-a=refresh], .ttl [data-a=new] { display: none; } .ttl .tsub { display: none; } }
 /* a narrow pane: the search box is just its icon until you click into it, and the view toggle moves to More */
 @container (max-width: 620px) {
   .find { flex: 0 0 34px; min-width: 34px; transition: flex-basis .15s; }
@@ -207,7 +198,6 @@ svg.ico { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: r
   .find:focus-within input, .find.has input { cursor: text; padding-right: 30px; }
   .find:focus-within input::placeholder { color: var(--muted); }
   .find:focus-within .fx, .find.has .fx { display: grid; }
-  .ttl [data-a=view] { display: none; }
 }
 
 .chips { display: flex; align-items: center; gap: 5px; padding: 6px 10px; border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent); flex-wrap: wrap; }
@@ -706,10 +696,6 @@ button:focus-visible, .sitem:focus-visible, .mi:focus-visible { outline: 0; box-
 .mi.here { background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 42%, transparent) 0%, color-mix(in srgb, var(--accent) 18%, transparent) 100%); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent), 0 2px 10px color-mix(in srgb, var(--accent) 18%, transparent); }
 
 /* title */
-.ttl { padding: 10px 10px 6px 16px; }
-.ttl h2 .tn { background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 85%, var(--text)) 0%, var(--accent) 45%, color-mix(in srgb, var(--accent) 55%, var(--text)) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: 2px; }
-[data-theme="graphitedk"] .ttl h2 .tn, [data-theme="midnight"] .ttl h2 .tn, [data-theme="spruce"] .ttl h2 .tn, [data-theme="aubergine"] .ttl h2 .tn { background-image: linear-gradient(90deg, color-mix(in srgb, var(--accent) 70%, #fff) 0%, var(--accent) 60%, color-mix(in srgb, var(--accent) 80%, #fff) 100%); }
-.ttl h2 { font-size: 20px; letter-spacing: -.015em; }
 
 /* the list */
 .head { font-size: 11px; letter-spacing: .03em; text-transform: uppercase; font-weight: 600; background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--surface-2) 45%, transparent)); }
@@ -807,7 +793,6 @@ button:focus-visible, .sitem:focus-visible, .mi:focus-visible { outline: 0; box-
 [data-theme="graphite"] .bar, [data-theme="harbor"] .bar, [data-theme="sage"] .bar, [data-theme="claret"] .bar { background: transparent; }
 .crumbs, .find input { background: color-mix(in srgb, var(--surface) 55%, transparent); border-color: transparent; box-shadow: none; }
 .mill { background: transparent; border-bottom: 0; }
-.ttl { padding-top: 8px; }
 .head { background: none; border-bottom: 1px solid var(--edge-2); }
 .status { background: none; border-top: 0; }
 .chips, .banner { border-bottom: 0; }
@@ -862,11 +847,6 @@ button:focus-visible, .sitem:focus-visible, .mi:focus-visible { outline: 0; box-
 .mill { height: var(--millh, 108px); flex-basis: var(--millh, 108px); }
 .mcol { padding: 3px 4px; }
 .mi { height: 20px; font-size: 11.5px; }
-.ttl { min-height: 34px; padding: 4px 8px 2px 14px; }
-.ttl h2 { font-size: 16px; gap: 7px; }
-.ttl h2 .fi, .ttl h2 .fi svg, .ttl h2 > .ico { width: 17px; height: 17px; }
-.ttl .tsub { font-size: 11.5px; margin-top: 2px; }
-.ttl .ib { width: 24px; height: 24px; }
 .head { height: 25px; font-size: 10.5px; }
 .status { height: 24px; font-size: 11.5px; }
 
@@ -990,7 +970,7 @@ body.frameless .side-pin { padding-top: 12px; }
 html.atlas-default [data-winexp], html.linux [data-pv=access], html.linux [data-mapdrive], html.linux [data-addsrv] { display: none !important; }
 
 /* ================================================================================================
-   Bold themes: two accents that flow into each other, and a slow glow of both behind everything.
+   Bold themes: two accents, the second for the tab and folder you're in.
    (data-look="bold"; the colours themselves come from boldLook(), on top of Atlas's dark or light look)
    ================================================================================================ */
 [data-look="bold"] {
@@ -998,93 +978,42 @@ html.atlas-default [data-winexp], html.linux [data-pv=access], html.linux [data-
   --grad-sel: linear-gradient(90deg, color-mix(in srgb, var(--accent) 30%, transparent) 0%, color-mix(in srgb, var(--accent-2) 16%, transparent) 100%);
   --sel-line: color-mix(in srgb, var(--accent-2) 60%, transparent);
 }
-[data-look="bold"] body {
-  background:
-    radial-gradient(1000px 700px at -10% -15%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 62%),
-    radial-gradient(900px 700px at 112% 118%, color-mix(in srgb, var(--accent-2) 18%, transparent), transparent 60%),
-    var(--bg);
-}
-[data-look="bold"][data-theme="graphite"] body {
-  background:
-    radial-gradient(1000px 700px at -10% -15%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 62%),
-    radial-gradient(900px 700px at 112% 118%, color-mix(in srgb, var(--accent-2) 13%, transparent), transparent 60%),
-    var(--bg);
-}
-/* the glow of both accents settles into place when the theme is chosen (once: nothing moves while Atlas sits idle,
-   which matters on slower machines, where a constant animation keeps WebKit redrawing the whole window) */
-[data-look="bold"] body::before {
-  content: ""; position: fixed; inset: -20%; z-index: -1; pointer-events: none;
-  background:
-    radial-gradient(38% 34% at 30% 35%, color-mix(in srgb, var(--accent) 15%, transparent), transparent 70%),
-    radial-gradient(34% 30% at 72% 66%, color-mix(in srgb, var(--accent-2) 13%, transparent), transparent 70%);
-  animation: boldSettle 1.6s var(--ease) both;
-}
-[data-look="bold"][data-theme="graphite"] body::before { opacity: .7; }
 [data-look="bold"] #app { position: relative; z-index: 0; }
-@keyframes boldSettle { from { opacity: 0; transform: translate3d(-8%, -6%, 0) scale(1.15) rotate(-8deg); } to { transform: none; } }
-/* the accents run from one colour to the other, and move when they're touched or change */
-[data-look="bold"] .btn.pri, [data-look="bold"] .rail .tile, [data-look="bold"] .ritem.on::before, [data-look="bold"] .ritem .badge, [data-look="bold"] .tab.on::after {
-  background-image: var(--grad-accent); background-size: 200% 100%; background-position: 0% 50%;
-}
-[data-look="bold"] .btn.pri { transition: background-position .6s var(--ease), box-shadow .3s var(--ease), transform .18s var(--ease);
-  box-shadow: 0 4px 18px color-mix(in srgb, var(--accent) 40%, transparent), 0 2px 8px color-mix(in srgb, var(--accent-2) 28%, transparent), inset 0 1px 0 rgba(255,255,255,.25); }
-[data-look="bold"] .btn.pri:hover { background-position: 100% 50%; transform: translateY(-1px);
-  box-shadow: 0 6px 24px color-mix(in srgb, var(--accent-2) 42%, transparent), 0 2px 8px color-mix(in srgb, var(--accent) 30%, transparent), inset 0 1px 0 rgba(255,255,255,.3); }
-[data-look="bold"] .tab.on::after { height: 3px; opacity: 1; left: 8px; right: 8px; }
-[data-look="bold"] .tab.on.fresh::after { animation: boldTab .45s var(--ease) both; }
-@keyframes boldTab { from { transform: scaleX(.15); background-position: 100% 50%; opacity: .3; } to { transform: none; background-position: 0% 50%; } }
-[data-look="bold"] .ttl h2 .tn {
-  background-image: linear-gradient(90deg, var(--accent) 0%, var(--accent-2) 50%, var(--accent) 100%); background-size: 200% 100%; background-position: 0% 50%;
-  transition: background-position 1.2s var(--ease);
-}
-[data-look="bold"] .ttl h2:hover .tn { background-position: 100% 50%; }
 [data-look="bold"] .crumb.last { color: var(--accent-2); }
 [data-look="bold"] .tab.on > .ico { color: var(--accent-2); }
 [data-look="bold"] .row.sel, [data-look="bold"] .tile.sel { box-shadow: inset 2px 0 0 var(--accent-2); }
-@media (prefers-reduced-motion: reduce) {
-  [data-look="bold"] body::before, [data-look="bold"] .tab.on.fresh::after { animation: none; }
-}
 
 /* ================================================================================================
-   Console: Atlas as a control room. Floating glass cards on a deep, softly lit backdrop;
-   pills for the tools; one glowing accent; big, light numbers. Every colour still comes from
-   the theme, and nothing here moves on its own (an endless animation costs a slow PC a lot).
+   Studio: flat, quiet surfaces. Tone and one fine line set things apart, never glow or gradient; the
+   accent marks only what's selected or switched on; one size and corner for every control. Every colour
+   still comes from the theme, and nothing here moves on its own (an endless animation costs a slow PC a lot).
    ================================================================================================ */
 :root {
-  --c-gap: 10px;
-  --c-r: 18px;
-  --c-deep: color-mix(in srgb, var(--bg) 78%, #000);
-  --c-hair: color-mix(in srgb, var(--text) 9%, transparent);
-  --c-hair-2: color-mix(in srgb, var(--text) 6%, transparent);
-  --c-card: linear-gradient(180deg, color-mix(in srgb, var(--surface) 70%, transparent) 0%, color-mix(in srgb, var(--surface) 46%, transparent) 100%);
-  --c-tile: color-mix(in srgb, var(--text) 3.5%, transparent);
-  --c-hi: inset 0 1px 0 color-mix(in srgb, var(--text) 7%, transparent);
-  --c-shadow: 0 1px 0 rgba(0,0,0,.22), 0 18px 48px rgba(0,0,0,.36);
-  --c-pill: color-mix(in srgb, var(--c-deep) 60%, transparent);
-  --c-glow: color-mix(in srgb, var(--accent) 45%, transparent);
-  --c-acc-hi: color-mix(in srgb, var(--accent) 70%, var(--text));
+  --c-gap: 8px;
+  --c-r: 10px;      /* panes */
+  --c-rs: 6px;      /* controls */
+  --c-deep: color-mix(in srgb, var(--bg) 84%, #000);
+  --c-hair: color-mix(in srgb, var(--text) 11%, transparent);
+  --c-hair-2: color-mix(in srgb, var(--text) 7%, transparent);
+  --c-card: color-mix(in srgb, var(--surface) 62%, var(--bg));
+  --c-well: color-mix(in srgb, var(--text) 4.5%, transparent);
+  --c-hover: color-mix(in srgb, var(--text) 7.5%, transparent);
+  --c-pick: color-mix(in srgb, var(--c-sel) 26%, transparent);
+  --c-acc-hi: color-mix(in srgb, var(--accent) 78%, var(--text));
   --c-sel: var(--accent);      /* what's selected: the accent, unless the theme has a colour for it */
   --c-on-acc: #fff;            /* text and icons on the accent */
 }
 [data-theme="graphite"], [data-theme="harbor"], [data-theme="sage"], [data-theme="claret"] {
   --c-deep: var(--bg);
-  --c-hair: color-mix(in srgb, var(--text) 10%, transparent);
-  --c-hair-2: color-mix(in srgb, var(--text) 7%, transparent);
-  --c-card: linear-gradient(180deg, color-mix(in srgb, var(--surface) 94%, transparent) 0%, color-mix(in srgb, var(--surface) 80%, transparent) 100%);
-  --c-tile: color-mix(in srgb, var(--accent) 4%, var(--surface));
-  --c-hi: inset 0 1px 0 rgba(255,255,255,.7);
-  --c-shadow: 0 1px 2px rgba(16,24,40,.06), 0 14px 36px rgba(16,24,40,.09);
-  --c-pill: color-mix(in srgb, var(--bg) 70%, transparent);
-  --c-glow: color-mix(in srgb, var(--accent) 30%, transparent);
+  --c-card: var(--surface);
+  --c-hair: color-mix(in srgb, var(--text) 14%, transparent);
+  --c-hair-2: color-mix(in srgb, var(--text) 8%, transparent);
+  --c-well: color-mix(in srgb, var(--text) 3%, transparent);
+  --c-hover: color-mix(in srgb, var(--text) 6%, transparent);
+  --c-pick: color-mix(in srgb, var(--c-sel) 14%, transparent);
   --c-acc-hi: var(--accent);
 }
-/* the backdrop: a deep version of the theme's background, lit from above */
-body {
-  background:
-    radial-gradient(70% 55% at 55% -12%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 70%),
-    radial-gradient(45% 45% at -5% 105%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 70%),
-    var(--c-deep);
-}
+body { background: var(--c-deep); }
 /* Smoke: no backdrop of its own; the desktop behind the window, under a light smoky tint (darker at the
    bottom), with the cards as darker smoked glass over it. Text gets a faint shadow, so it reads over any
    wallpaper. Until Atlas restarts see-through (glass-wait), a plain deep backdrop stands in. */
@@ -1094,178 +1023,266 @@ html[data-glass] { background: transparent; }
 [data-glass] #app { background-image: none; }
 [data-glass] .menu, [data-glass] .dlg, [data-glass] .toast, [data-glass] input, [data-glass] textarea, [data-glass] .btn.pri { text-shadow: none; }
 
-/* the side bar, the panes, the preview and the copies: cards floating on it */
-.side { margin: var(--c-gap) 0 var(--c-gap) var(--c-gap); border-radius: var(--c-r); border: 1px solid var(--c-hair); background: var(--c-card); box-shadow: var(--c-hi), var(--c-shadow); }
-.work { padding: var(--c-gap); gap: var(--c-gap); }
+/* the side bar, the panes, the preview and the copies: flat surfaces, set apart by tone and one fine line */
+.side { position: relative; width: 214px; margin: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+[data-glass] .side, [data-photo] .side { background: var(--c-card); border-right: 1px solid var(--c-hair); }
+.work { padding: var(--c-gap) var(--c-gap) var(--c-gap) 0; gap: var(--c-gap); }
+[data-glass] .work, [data-photo] .work, .side.closed + .work { padding-left: var(--c-gap); }
 .panes { gap: var(--c-gap); }
-.pane, .panes.dual .pane + .pane, .panes.dual .pane.active + .pane { border: 1px solid var(--c-hair); border-radius: var(--c-r); background: var(--c-card); box-shadow: var(--c-hi), var(--c-shadow); }
-.panes.dual .pane.active { border: 1px solid color-mix(in srgb, var(--accent) 38%, var(--c-hair)); box-shadow: var(--c-hi), var(--c-shadow), 0 0 32px -8px var(--c-glow); }
+.pane, .panes.dual .pane + .pane, .panes.dual .pane.active + .pane, .preview { border: 1px solid var(--c-hair); border-radius: var(--c-r); background: var(--c-card); box-shadow: none; }
+.panes.dual .pane.active { border: 1px solid color-mix(in srgb, var(--accent) 50%, var(--c-hair)); box-shadow: none; }
 .panes.dual .pane.active .tabs { box-shadow: none; }
-.preview { border: 1px solid var(--c-hair); border-radius: var(--c-r); background: var(--c-card); box-shadow: var(--c-hi), var(--c-shadow); }
-.preview.dock { border: 0; border-radius: 0; background: transparent; box-shadow: none; }
-.pickbar { margin: 0 var(--c-gap) var(--c-gap); border: 1px solid var(--c-hair); border-radius: 16px; background: var(--c-card); box-shadow: var(--c-hi), var(--c-shadow); }
-#app.picking .work { padding-bottom: var(--c-gap); }
+.panes.dual .pane:not(.active) .tab.on > .ico, .panes.dual .pane:not(.active) .tab.on > .fi { filter: grayscale(1); opacity: .7; }
+.preview.dock { border: 0; border-top: 1px solid var(--c-hair); border-radius: 0; background: transparent; }
+.pickbar { border: 0; border-top: 1px solid var(--c-hair); background: transparent; }
 
-/* side bar */
-.side-pin { padding-top: 12px; }
-.shead { font-size: 10px; letter-spacing: .1em; }
-.sitem { border-radius: 12px; }
-.sitem:hover { background: color-mix(in srgb, var(--text) 5%, transparent); }
-.sitem.here { background: linear-gradient(90deg, color-mix(in srgb, var(--c-sel) 26%, transparent) 0%, color-mix(in srgb, var(--c-sel) 8%, transparent) 100%); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-sel) 30%, transparent), 0 0 18px -6px color-mix(in srgb, var(--c-sel) 45%, transparent); }
-.sitem.here .ico { filter: drop-shadow(0 0 5px var(--c-glow)); }
-.dbar i, .dmeter i, .cp-bar i, .srow .bar2 i { box-shadow: 0 0 8px var(--c-glow); }
-/* the tools along its bottom: one pill */
-.side-tools { margin: 4px 8px 8px; padding: 4px; border-radius: 999px; background: var(--c-pill); border: 1px solid var(--c-hair); box-shadow: inset 0 1px 3px rgba(0,0,0,.14); }
-.side-tools::before { content: none; }
-.side-tools .ritem { padding: 6px 0; border-radius: 999px; }
-.side-tools .ritem::after { border-radius: 999px; }
+/* one size and shape for every control */
+.ib { width: 28px; height: 28px; border-radius: var(--c-rs); }
+.ib:hover:not(:disabled) { background: var(--c-hover); }
+.ib .ico { width: 16px; height: 16px; }
+:root .btn { border-radius: var(--c-rs); border: 1px solid var(--c-hair); background: var(--c-well); box-shadow: none; }
+:root .btn:hover:not(:disabled) { background: var(--c-hover); border-color: color-mix(in srgb, var(--text) 18%, transparent); }
+.btn.sm { height: 26px; padding: 0 10px; font-size: 12px; }
+:root .btn.pri, :root .btn.sm.pri { background: var(--accent); border-color: transparent; color: var(--c-on-acc); box-shadow: none; }
+:root .btn.pri:hover:not(:disabled) { background: color-mix(in srgb, var(--accent) 88%, var(--text)); filter: none; transform: none; }
+:root .btn.pri.dng { background: var(--danger); color: #fff; }
+button:focus-visible, .sitem:focus-visible, .mi:focus-visible { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--accent) 75%, transparent); }
+kbd { font: 10.5px var(--mono); color: var(--muted); padding: 1px 5px; border-radius: 4px; border: 1px solid var(--c-hair); background: var(--c-well); white-space: nowrap; }
 
-/* tabs: pills */
-.tabs { align-items: center; padding: 8px 10px 2px; min-height: 42px; }
-.tstrip { align-items: center; gap: 4px; align-self: center; }
-.tab { height: 29px; border-radius: 999px; padding: 0 6px 0 12px; border: 1px solid transparent; }
-.tab:hover { background: color-mix(in srgb, var(--text) 5%, transparent); }
-.tab.on, [data-theme="graphite"] .tab.on, [data-theme="harbor"] .tab.on, [data-theme="sage"] .tab.on, [data-theme="claret"] .tab.on {
-  background: color-mix(in srgb, var(--text) 7%, transparent); border-color: var(--c-hair); box-shadow: var(--c-hi); }
-.tab.on::after, [data-look="bold"] .tab.on::after { top: auto; bottom: -1px; left: 50%; right: auto; width: 22px; margin-left: -11px; height: 2px; border-radius: 2px; box-shadow: 0 0 8px var(--accent); }
-.tab.on > .ico { filter: drop-shadow(0 0 5px var(--c-glow)); }
-.tab .tx { border-radius: 999px; }
-.tadd, .tsc { margin: 0 0 0 2px; border-radius: 999px; }
+/* side bar: Go to on top, the drives, then sections that fold */
+.side-go { display: flex; align-items: center; gap: 8px; flex: none; height: 32px; margin: 10px 10px 4px; padding: 0 6px 0 10px; border-radius: var(--c-rs); border: 1px solid var(--c-hair); background: var(--c-well); color: var(--muted); font-size: 12px; cursor: pointer; text-align: left; }
+.side-go > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.side-go .ico { width: 15px; height: 15px; flex: none; }
+.side-go:hover { color: var(--text); border-color: color-mix(in srgb, var(--accent) 45%, var(--c-hair)); }
+body.frameless .side-go { margin-top: 12px; }
+.side-pin, body.frameless .side-pin { padding: 6px 6px 0; }
+.side-pin::after, .side-tools::before, .side-scroll .sgroup ~ .sgroup::before { content: none; }
+.side-scroll, .side-pin + .side-scroll { padding: 6px 6px 12px; }
+.sgroup, .side-pin .sgroup { margin-bottom: 12px; }
+.sgroup.shut { margin-bottom: 4px; }
+.shead { height: 24px; padding: 0 2px 0 0; font-size: 11px; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.shead button.sfold { display: flex; align-items: center; justify-content: flex-start; gap: 3px; flex: 1; min-width: 0; height: 100%; padding: 0 4px; font: inherit; text-align: left; border-radius: var(--c-rs); }
+.shead button.sfold:hover { background: none; }
+.sfold > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sfold .ico { width: 12px; height: 12px; flex: none; opacity: .7; transition: transform .18s var(--ease); }
+.shut .sfold .ico { transform: rotate(-90deg); }
+.shead button:not(.sfold) { width: 22px; height: 22px; padding: 0; }
+.shead button:not(.sfold) .ico { width: 14px; height: 14px; }
+.sitem { min-height: 28px; padding: 3px 8px; gap: 9px; border-radius: var(--c-rs); font-size: 12.5px; }
+.sitem:hover { background: var(--c-hover); }
+.sitem.here { background: var(--c-pick); box-shadow: none; }
+.sitem.here .ico { color: var(--c-acc-hi); filter: none; }
+.sitem.sdrv { padding: 6px 8px 7px; gap: 5px; }
+.sdrv .top { gap: 9px; }
+.sdrv .top .lbl { font-weight: 400; }
+.sdrv .pct { font-size: 11px; }
+.sdrv .dbar { margin: 0 0 0 24px; height: 3px; }
+.dbar, .dmeter, .cp-bar, .srow .bar2 { background: color-mix(in srgb, var(--text) 10%, transparent); }
+.dbar i, .dmeter i, .cp-bar i, .srow .bar2 i { background: color-mix(in srgb, var(--accent) 80%, var(--muted)); box-shadow: none; }
+.dbar i.full, .dmeter i.full { background: var(--danger); }
+.sempty { padding: 2px 8px 4px 11px; line-height: 1.45; }
+.snew { margin: -4px 0 12px; border-radius: var(--c-rs); }
+.side-grip { position: absolute; top: 0; right: -3px; bottom: 0; width: 7px; cursor: ew-resize; z-index: 4; }
+/* (its edge's grip sticks out, so it can't clip; without min-height 0 it would grow past the window, not scroll) */
+.side { overflow: visible; min-height: 0; }
+.side-scroll { min-height: 0; }
+.side-grip::after { content: ""; position: absolute; left: 3px; top: 0; bottom: 0; width: 2px; background: transparent; transition: background-color .18s var(--ease); }
+.side-grip:hover::after { background: color-mix(in srgb, var(--accent) 55%, transparent); }
+#app.picking .shead { padding-left: 8px; }
+#app.picking .side-go, #app.picking .side-grip { display: none; }
+/* the tools along its bottom */
+.side-tools { margin: 0; padding: 7px 8px; gap: 2px; border-top: 1px solid var(--c-hair-2); }
+.side-tools .ritem { height: 30px; padding: 0; display: grid; place-items: center; border-radius: var(--c-rs); color: var(--muted); }
+.side-tools .ritem::after { content: none; }
+.side-tools .ritem svg { width: 16px; height: 16px; }
+.side-tools .ritem:hover { background: var(--c-hover); color: var(--text); }
+.side-tools .ritem.on, .side-tools .ritem.on:hover { background: var(--c-pick); color: var(--c-acc-hi); }
+.ritem.on svg { color: inherit; transform: none; filter: none; }
+.ritem .badge { background: var(--accent); background-image: none; color: var(--c-on-acc); box-shadow: none; top: 1px; right: 4px; }
 
-/* the path and the search box: pills */
-.bar { padding: 4px 10px 6px; gap: 6px; }
-.crumbs, .find input { height: 32px; border-radius: 999px; border: 1px solid var(--c-hair); background: var(--c-pill); box-shadow: inset 0 1px 3px rgba(0,0,0,.14); }
-.crumbs { padding: 0 6px; }
-.crumbs.edit, .find input:focus { border-color: color-mix(in srgb, var(--accent) 50%, var(--c-hair)); box-shadow: inset 0 1px 3px rgba(0,0,0,.14), 0 0 0 3px color-mix(in srgb, var(--accent) 14%, transparent); }
-.crumb { border-radius: 999px; padding: 2px 8px; }
-.crumb.last, [data-theme="graphitedk"] .crumb.last, [data-theme="midnight"] .crumb.last, [data-theme="spruce"] .crumb.last, [data-theme="aubergine"] .crumb.last { color: var(--c-acc-hi); }
-.find input { padding-left: 32px; }
-.find > .ico { top: 8.5px; left: 12px; }
-.find .fx { top: 4.5px; right: 4px; }
-.ib { border-radius: 999px; }
-.ib:hover:not(:disabled) { background: color-mix(in srgb, var(--text) 7%, transparent); }
+/* tabs */
+.tabs { align-items: center; min-height: 38px; padding: 5px 6px 0; }
+.tstrip { align-items: center; gap: 2px; align-self: center; }
+.tab { height: 29px; min-width: 96px; max-width: 220px; padding: 0 5px 0 10px; border-radius: var(--c-rs); border: 0; color: var(--muted); }
+.tab:hover { background: var(--c-hover); color: var(--text-2); }
+:root .tab.on { background: var(--c-well); border: 0; box-shadow: inset 0 0 0 1px var(--c-hair); color: var(--text); }
+:root .tab.on::after { content: none; }
+.tab.on > .ico { filter: none; }
+.tab .tx { border-radius: 4px; }
+.tadd, .tsc { width: 27px; height: 27px; margin: 0 0 0 2px; border-radius: var(--c-rs); }
+.tadd:hover, .tsc:not(:disabled):hover { background: var(--c-hover); }
 
-/* the folder's name, big, with its tools in a floating pill */
-.ttl { padding: 10px 12px 10px 18px; min-height: 54px; gap: 6px; }
-.ttl h2 { font-size: 22px; font-weight: 600; letter-spacing: -.02em; }
-.ttl h2 .fi { filter: drop-shadow(0 0 10px var(--c-glow)); }
-.ttl h2 .fi, .ttl h2 .fi svg, .ttl h2 > .ico { width: 21px; height: 21px; }
-:root:not([data-look]) .ttl h2 .tn { background-image: linear-gradient(90deg, var(--text) 0%, var(--text) 40%, var(--c-acc-hi) 100%); }
-.ttl .tsub { margin: 1px 0 0 8px; padding: 2px 10px; border-radius: 999px; font-size: 11px; color: var(--c-acc-hi); background: color-mix(in srgb, var(--accent) 11%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent); }
-.ttl .tsub:empty { display: none; }
-.tgrp { display: flex; align-items: center; gap: 2px; padding: 3px; border-radius: 999px; background: var(--c-pill); border: 1px solid var(--c-hair); box-shadow: var(--c-hi), 0 6px 18px rgba(0,0,0,.18); flex: none; }
-.tgrp .ib, .ttl .tgrp .ib { width: 29px; height: 29px; }
-.tsep { width: 1px; height: 16px; margin: 0 3px; background: var(--c-hair); flex: none; }
-@container (max-width: 520px) { .tsep { display: none; } .ttl { padding-left: 14px; } }
-.ttl .tgrp .ib.on { background: color-mix(in srgb, var(--accent) 22%, transparent); color: var(--c-acc-hi); box-shadow: 0 0 12px -2px var(--c-glow); }
+/* where you are: back, forward and up beside the path they change, then the search box */
+.bar { padding: 5px 8px 6px; gap: 4px; }
+.nav { display: flex; gap: 1px; flex: none; margin-right: 2px; }
+.crumbs, .find input { height: 30px; border-radius: var(--c-rs); border: 1px solid var(--c-hair); background: var(--c-well); box-shadow: none; }
+.crumbs { padding: 0 3px; }
+.crumbs:hover:not(.edit), .find input:hover:not(:focus) { border-color: color-mix(in srgb, var(--text) 18%, transparent); }
+.crumbs.edit, .find input:focus { border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 22%, transparent); }
+.crumb { border-radius: 4px; padding: 3px 6px; color: var(--muted); }
+.crumb:hover { background: var(--c-hover); }
+:root .crumb.last, :root[data-look="bold"] .crumb.last { color: var(--text); font-weight: 600; }
+.csep .ico { width: 11px; height: 11px; }
+.find { width: 260px; flex-basis: 260px; }
+.find input { padding-left: 31px; }
+.find > .ico { top: 7.5px; left: 9px; }
+.find .fx, .find .fx.ib { top: 3px; right: 3px; width: 24px; height: 24px; border-radius: 4px; }
+
+/* the command bar */
+.cmd { display: flex; align-items: center; gap: 2px; flex: none; height: 38px; padding: 0 8px; border-top: 1px solid var(--c-hair-2); border-bottom: 1px solid var(--c-hair-2); }
+.cmd[hidden] { display: none; }
+.cmd-l { display: flex; align-items: center; gap: 1px; min-width: 0; overflow: hidden; }
+.cmd .grow { flex: 1; min-width: 6px; }
+.cb { display: inline-flex; align-items: center; gap: 7px; flex: none; height: 28px; padding: 0 9px; border: 0; border-radius: var(--c-rs); background: transparent; color: var(--text-2); font-size: 12px; white-space: nowrap; cursor: pointer; }
+.cb .ico { width: 16px; height: 16px; flex: none; color: var(--c-acc-hi); }
+.cb:hover:not(:disabled) { background: var(--c-hover); color: var(--text); }
+.cb:active:not(:disabled) { background: var(--c-pick); }
+.cb.dng:not(:disabled) .ico { color: var(--danger); }
+.cb:disabled { color: color-mix(in srgb, var(--muted) 60%, transparent); cursor: default; }
+.cb:disabled .ico { color: inherit; }
+.cb .dir { font-style: normal; color: var(--muted); }
+.cb[data-a=sort] .ico { color: var(--muted); }
+.split { display: inline-flex; }
+.split .cb:first-child { padding-right: 5px; }
+.split .chv { padding: 0 4px; }
+.split .chv .ico { width: 12px; height: 12px; color: var(--muted); }
+.tsep { width: 1px; height: 16px; margin: 0 5px; background: var(--c-hair); flex: none; }
+.vseg { display: flex; gap: 1px; margin: 0 3px; flex: none; }
+.vseg .ib.on, .cmd .ib.on.mt { background: var(--c-pick); color: var(--c-acc-hi); }
+/* a pane without room for the words keeps the icons (each says what it is when pointed at) */
+@container (max-width: 900px) { .cmd-l .cb > span { display: none; } .cmd-l .cb { padding: 0 7px; } .cmd-l .split .cb:first-child { padding-right: 3px; } .cmd-l .split .chv { padding: 0 2px; } .tsep { margin: 0 3px; } }
+@container (max-width: 620px) { .find { flex-basis: 34px; } .cmd [data-a=sort] > span { display: none; } .nav [data-a=refresh] { display: none; } }
+@container (max-width: 460px) { .vseg, .cmd [data-a=mill], .cmd .cb[data-a=sort], .tsep { display: none; } .nav [data-a=fwd] { display: none; } }
+#app.picking .cmd [data-a=mill] { display: none !important; }
 
 /* folder columns */
-.mi { border-radius: 999px; }
-.mi.on { background: color-mix(in srgb, var(--c-sel) 18%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-sel) 22%, transparent); }
-.mi.here { background: linear-gradient(90deg, color-mix(in srgb, var(--c-sel) 40%, transparent) 0%, color-mix(in srgb, var(--c-sel) 16%, transparent) 100%); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-sel) 38%, transparent), 0 0 14px -4px color-mix(in srgb, var(--c-sel) 45%, transparent); }
+.mill { height: var(--millh, 116px); flex-basis: var(--millh, 116px); padding: 0; border-bottom: 1px solid var(--c-hair-2); }
+.mill::after { content: none; }
+.mcol { padding: 4px; background-image: none; border-right: 1px solid var(--c-hair-2); }
+.mi { border-radius: 4px; color: var(--text-2); }
+.mi:hover { background: var(--c-hover); }
+.mi.on { background: var(--c-well); box-shadow: none; font-weight: 500; }
+.mi.here { background: var(--c-pick); box-shadow: none; }
 
 /* the list */
-.head { font-size: 10px; letter-spacing: .1em; border-bottom-color: var(--c-hair-2); }
-.row { border-radius: 10px; margin: 0 8px; }
-.row:hover { background: color-mix(in srgb, var(--text) 4.5%, transparent); }
-.row.sel, [data-look="bold"] .row.sel { background: linear-gradient(90deg, color-mix(in srgb, var(--c-sel) 26%, transparent) 0%, color-mix(in srgb, var(--c-sel) 7%, transparent) 75%, transparent 100%);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-sel) 24%, transparent); }
-.row.sel.focus { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-sel) 42%, transparent); }
-.row.focus { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-sel) 45%, transparent); }
-.tile { border-radius: 14px; }
-.tile.sel, [data-look="bold"] .tile.sel { background: color-mix(in srgb, var(--c-sel) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-sel) 40%, transparent), 0 0 22px -8px color-mix(in srgb, var(--c-sel) 45%, transparent); }
-.row.drop, .tile.drop, .sitem.drop, .mi.drop { box-shadow: inset 0 0 0 1px var(--c-sel), 0 0 0 3px color-mix(in srgb, var(--c-sel) 15%, transparent); }
-.btn.pri, .btn.sm.pri { color: var(--c-on-acc); }
-.ritem.on svg, .ritem .badge { color: var(--c-on-acc); }
-.status { height: 30px; padding: 0 16px; }
+.head { height: 28px; font-size: 11.5px; font-weight: 500; letter-spacing: 0; text-transform: none; border-bottom: 1px solid var(--c-hair-2); }
+.head button.on { color: var(--text); font-weight: 600; }
+.row { margin: 0 6px; border-radius: 4px; }
+.row:hover { background: var(--c-hover); }
+:root .row.sel, :root[data-look="bold"] .row.sel { background: var(--c-pick); box-shadow: none; }
+:root .row.sel.focus, :root .row.focus { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-sel) 55%, transparent); }
+.list:not(:focus-within) .row.sel { background: color-mix(in srgb, var(--c-sel) 12%, transparent); }
+.tile { border-radius: var(--c-rs); }
+.tile:hover { background: var(--c-hover); }
+:root .tile.sel, :root[data-look="bold"] .tile.sel { background: var(--c-pick); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-sel) 45%, transparent); }
+:root .row.drop, :root .tile.drop, :root .sitem.drop, :root .mi.drop { background: var(--c-pick); box-shadow: inset 0 0 0 1px var(--c-sel); }
+.row .cx, .row .cx.dir { font-size: 11.5px; letter-spacing: 0; color: var(--muted); }
+.row .cx.dir { opacity: .7; }
+/* age is told by the strength of the text, with the last day's in green */
+.age, .age.a0, .age.a1, .age.a2, .age.a3, .age.a4 { min-width: 0; height: auto; line-height: inherit; padding: 0; background: none; font-size: 11.5px; font-weight: 500; text-align: left; opacity: 1; }
+.age.a1 { color: var(--text); } .age.a2 { color: var(--text-2); } .age.a3, .age.a4 { color: var(--muted); font-weight: 400; }
+/* with plenty of width the columns share it, so a file's details stay near its name */
+@container (min-width: 1150px) {
+  .cols { grid-template-columns: minmax(170px, 2.6fr) minmax(70px, .5fr) minmax(60px, .4fr) minmax(178px, 1fr) minmax(90px, .6fr); }
+  .cols.srch { grid-template-columns: minmax(170px, 1.7fr) minmax(150px, 1.4fr) minmax(70px, .4fr) minmax(60px, .3fr) minmax(178px, .8fr) minmax(90px, .5fr); }
+}
+.status { height: 28px; padding: 0 14px; border-top: 1px solid var(--c-hair-2); background: none; }
+.banner { border-radius: 0; margin: 0; padding: 7px 14px; border-bottom: 1px solid var(--c-hair-2); }
+.chips { padding: 7px 12px; border-bottom: 1px solid var(--c-hair-2); }
+.chip { border-radius: var(--c-rs); border-color: var(--c-hair); padding: 3px 9px; }
+.chip.on { background: var(--c-pick); color: var(--c-acc-hi); box-shadow: none; }
 
-/* the preview: a big title, an orb for an icon, facts as small capitals */
-.pv-head { font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-.pv-name { font-size: 19px; font-weight: 600; letter-spacing: -.015em; padding: 14px 16px 3px; }
-.preview.dock .pv-name { font-size: 17px; color: var(--text); }
-.pv-kind { padding: 0 16px 10px; }
+/* the preview */
+.pv-head { height: 38px; font-size: 12px; font-weight: 600; color: var(--text-2); }
+.pv-name { font-size: 16px; font-weight: 600; letter-spacing: -.01em; padding: 12px 16px 3px; }
+:root .preview.dock .pv-name { font-size: 14.5px; color: var(--text); padding: 10px 70px 1px 14px; }
+.pv-kind { padding: 0 16px 9px; }
 .pv-acts { padding: 0 16px 12px; gap: 6px; }
-.pv-acts::after { left: 16px; right: 16px; }
-.btn { border-radius: 999px; }
-.btn.sm { height: 26px; padding: 0 11px; background: color-mix(in srgb, var(--text) 5%, transparent); border: 1px solid var(--c-hair); box-shadow: none; }
-.btn.sm:hover { background: color-mix(in srgb, var(--accent) 14%, transparent); border-color: color-mix(in srgb, var(--accent) 40%, var(--c-hair)); }
-.btn.pri, .btn.sm.pri { box-shadow: 0 0 18px -4px var(--c-glow), inset 0 1px 0 rgba(255,255,255,.22); border-color: transparent; }
-.btn.sm.pri { background-image: var(--grad-accent); }   /* .btn.sm above took the small primary buttons' fill away */
-.pv-facts { padding: 6px 16px 16px; gap: 0 12px; }
-.pv-facts dt, .pv-facts dd { padding: 7px 0; border-bottom: 1px solid var(--c-hair-2); }
-.pv-facts dt { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; padding-top: 9px; }
-.pv-stage, .preview.dock .pv-stage { background: radial-gradient(closest-side at 50% 50%, color-mix(in srgb, var(--accent) 13%, transparent), transparent), color-mix(in srgb, var(--c-deep) 35%, transparent); }
-.preview:not(.dock) .pv-stage { margin: 4px 12px 0; border-radius: 14px; border: 1px solid var(--c-hair-2); overflow: hidden; }
-.preview:not(.dock) .pv-stage:has(> .fi) { min-height: 230px; }
-.preview .pv-stage > .fi { width: 108px; height: 108px; border-radius: 50%;
-  background: radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--accent) 34%, var(--surface)) 0%, color-mix(in srgb, var(--accent) 10%, var(--surface)) 62%, color-mix(in srgb, var(--accent) 4%, var(--surface)) 100%);
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 34%, transparent), 0 0 0 15px color-mix(in srgb, var(--accent) 4%, transparent), 0 0 0 16px color-mix(in srgb, var(--accent) 14%, transparent),
-    0 0 0 34px color-mix(in srgb, var(--accent) 2.5%, transparent), 0 0 0 35px color-mix(in srgb, var(--accent) 8%, transparent), 0 0 56px 14px color-mix(in srgb, var(--accent) 20%, transparent), inset 0 1px 0 rgba(255,255,255,.12); }
-.preview .pv-stage > .fi svg, .preview .pv-stage > .fi img, .preview.dock .pv-stage > .fi svg, .preview.dock .pv-stage > .fi img { width: 50px; height: 50px; filter: drop-shadow(0 0 12px var(--c-glow)); }
-.preview.dock .pv-stage > .fi { width: 88px; height: 88px; }
-.preview.dock .pv-stage { border-radius: 14px; }
+.pv-acts::after { content: none; }
+.preview.dock .pv-kind, .preview.dock .pv-acts { padding-left: 14px; }
+.pv-facts { padding: 4px 16px 16px; gap: 0; }
+.pv-facts dt, .pv-facts dd { padding: 6px 12px 6px 0; border-bottom: 1px solid var(--c-hair-2); font-size: 12px; }
+.pv-stage, .preview.dock .pv-stage { background: var(--c-well); border: 1px solid var(--c-hair-2); border-radius: var(--c-rs); }
+.preview:not(.dock) .pv-stage { margin: 2px 14px 6px; overflow: hidden; }
+.preview.dock .pv-stage { margin: 10px 0 10px 10px; height: calc(100% - 20px); }
+.preview.dock::before { content: none; }
+.preview.dock .pv-grip::after { height: 3px; top: 3px; }
 
-/* a folder at a glance: what changed lately, and how much is in it */
-.pv-dash { display: grid; gap: 10px; padding: 12px 12px 4px; }
-.pv-pulse, .pv-stats .st { border-radius: 14px; background: var(--c-tile); border: 1px solid var(--c-hair); box-shadow: var(--c-hi); }
-.pv-pulse { padding: 13px 14px 11px; min-width: 0; }
-.pp-h { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
-.pp-n { display: flex; align-items: baseline; gap: 10px; margin: 8px 0 12px; }
-.pp-n b { font-size: 34px; line-height: 1; font-weight: 300; letter-spacing: -.03em; color: var(--text); }
+/* a folder at a glance: no picture, just what changed lately and how much is in it */
+.preview .pv-body:has(> .pv-dash) > .pv-stage { display: none; }
+.pv-dash { display: grid; gap: 8px; padding: 6px 14px; }
+.pv-pulse, .pv-stats .st { border-radius: var(--c-rs); background: var(--c-well); border: 1px solid var(--c-hair-2); }
+.pv-pulse { padding: 11px 14px; min-width: 0; }
+.pp-h { font-size: 11.5px; color: var(--muted); }
+.pp-n { display: flex; align-items: baseline; gap: 10px; margin: 6px 0 12px; }
+.pp-n b { font-size: 24px; line-height: 1.1; font-weight: 600; letter-spacing: -.02em; color: var(--text); }
 .pp-n span { color: var(--muted); font-size: 12px; }
-.pp-bars { display: flex; align-items: flex-end; gap: 4px; height: 54px; }
-.pp-bars i { flex: 1; border-radius: 3px 3px 1px 1px; background: color-mix(in srgb, var(--text) 13%, transparent); }
-.pp-bars i.hot { background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 70%, #fff) 0%, var(--accent) 100%); box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 45%, transparent); }
-.pp-x { display: flex; justify-content: space-between; margin-top: 6px; font-size: 10px; color: var(--muted); }
-.pv-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-.pv-stats .st { padding: 11px 12px 10px; min-width: 0; }
-.pv-stats b { display: block; font-size: 24px; line-height: 1.1; font-weight: 300; letter-spacing: -.02em; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.pv-stats span { display: block; margin-top: 3px; font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pp-bars { display: flex; align-items: flex-end; gap: 3px; height: 48px; }
+.pp-bars i { flex: 1; border-radius: 2px 2px 0 0; background: color-mix(in srgb, var(--text) 14%, transparent); }
+.pp-bars i.hot { background: color-mix(in srgb, var(--accent) 85%, var(--muted)); }
+.pp-x { display: flex; justify-content: space-between; margin-top: 6px; font-size: 10.5px; color: var(--muted); }
+.pv-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.pv-stats .st { padding: 10px 12px; min-width: 0; }
+.pv-stats b { display: block; font-size: 17px; line-height: 1.2; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pv-stats span { display: block; margin-top: 2px; font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .preview:not(.dock) .pv-dash { order: 5; flex: none; }
-/* docked under the list: the chart and the numbers side by side, and the path (the bar above shows it) left out */
-.preview.dock .pv-body:has(> .pv-dash) { grid-template-rows: auto auto auto minmax(0, 1fr); }
-.preview.dock .pv-dash { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-content: start; min-height: 0; overflow: auto; padding: 2px 14px 10px; }
-.preview.dock .pv-dash .pv-stats { grid-template-columns: 1fr 1fr; align-content: start; }
-.preview.dock .pv-dash .pv-stats .st:last-child { grid-column: 1 / -1; }
-.preview.dock .pv-body:has(> .pv-dash) > .pv-kind { display: none; }
-.preview.dock .pv-pulse { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 16px; padding: 10px 12px; }
-.preview.dock .pp-h { grid-column: 1 / -1; }
-.preview.dock .pp-n { flex-direction: column; align-items: flex-start; gap: 2px; margin: 6px 0 0; }
-.preview.dock .pp-n b { font-size: 26px; }
+.preview.dock .pv-body:has(> .pv-dash) { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); }
+.preview.dock .pv-body:has(> .pv-dash) > * { grid-column: 1; }
+.preview.dock .pv-body:has(> .pv-dash) > .pv-kind, .preview.dock .pv-body:has(> .pv-dash) > #pvFacts { display: none; }
+.preview.dock .pv-body:has(> .pv-dash) > .pv-acts { padding: 6px 14px 4px; }
+.preview.dock .pv-dash { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); min-height: 0; max-height: 150px; overflow: auto; padding: 4px 14px 10px; }
+.preview.dock .pv-pulse { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 24px; padding: 9px 12px; }
+.preview.dock .pp-h { grid-column: 1; }
+.preview.dock .pp-n { flex-direction: column; align-items: flex-start; gap: 1px; margin: 3px 0 0; }
+.preview.dock .pp-n b { font-size: 19px; }
 .preview.dock .pp-n span { font-size: 11px; }
-.preview.dock .pp-bars { height: 42px; margin-top: 6px; }
+.preview.dock .pp-bars { grid-column: 2; grid-row: 1 / -1; height: auto; min-height: 44px; }
 .preview.dock .pp-x { display: none; }
-.preview.dock .pv-stats { gap: 8px; }
-.preview.dock .pv-stats .st { padding: 7px 10px; }
-.preview.dock .pv-stats b { font-size: 18px; }
-.preview.dock .pv-stats span { margin-top: 1px; font-size: 10.5px; }
-.preview.dock .pv-body:has(> .pv-dash) > #pvFacts { display: none; }
+.preview.dock .pv-stats .st { display: flex; flex-direction: column; justify-content: center; padding: 8px 12px; }
 @container (max-width: 640px) { .preview.dock .pv-dash { grid-template-columns: minmax(0, 1fr); } }
 
-/* the start screen: tiles and drives as cards */
-.qtile, .dcard { background: var(--c-tile); border: 1px solid var(--c-hair); border-radius: 14px; box-shadow: var(--c-hi); }
-.qtile:hover, .dcard:hover { background: color-mix(in srgb, var(--accent) 9%, var(--c-tile)); border-color: color-mix(in srgb, var(--accent) 40%, var(--c-hair)); box-shadow: var(--c-hi), 0 0 24px -8px var(--c-glow); }
-.qtile .qi, .dtop .qi { box-shadow: 0 0 14px -4px var(--c-glow); }
-.goto input { border-radius: 999px; background: var(--c-pill); border-color: var(--c-hair); }
+/* the start screen */
+.hero h1 { background: none; color: var(--text); font-size: 20px; font-weight: 600; letter-spacing: -.015em; }
+.hsec::before { content: none; }
+.hsec { margin-bottom: 22px; }
+.hsec-h { font-size: 12px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--muted); }
+.qgrid, .dgrid { gap: 8px; }
+.qtile, .dcard { background: var(--c-well); border: 1px solid var(--c-hair-2); border-radius: var(--c-rs); box-shadow: none; }
+.qtile:hover, .dcard:hover { background: var(--c-hover); border-color: var(--c-hair); box-shadow: none; }
+:root .qtile .qi, :root .dtop .qi { background: none; box-shadow: none; }
+.goto input { border-radius: var(--c-rs); background: var(--c-well); border-color: var(--c-hair); box-shadow: none; }
+:root .empty .big { background: none; box-shadow: none; }
 
-/* menus and dialogs: the same glass */
-.menu, .dlg, .pal { border-color: var(--c-hair); }
-.chip { border-color: var(--c-hair); }
-.chip.on { box-shadow: 0 0 12px -4px var(--c-glow); }
-.pal-foot { justify-content: space-between; white-space: nowrap; overflow: hidden; }
-
-/* small things: quieter lines between sections, text and icons on one line, hints dimmer than what's typed */
-:root { --divider: linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--accent) 16%, var(--c-hair)) 25%, color-mix(in srgb, var(--accent) 34%, var(--c-hair)) 50%, color-mix(in srgb, var(--accent) 16%, var(--c-hair)) 75%, transparent 100%); }
+/* menus, dialogs and the palette: the only things that float, so the only ones with a shadow */
+.menu, .dlg, .pal, .toast { background: var(--surface); border: 1px solid var(--c-hair); box-shadow: 0 12px 40px rgba(0,0,0,.38); }
+[data-theme="graphite"] .menu, [data-theme="graphite"] .dlg, [data-theme="graphite"] .pal, [data-theme="harbor"] .menu, [data-theme="harbor"] .dlg, [data-theme="harbor"] .pal, [data-theme="sage"] .menu, [data-theme="sage"] .dlg, [data-theme="sage"] .pal, [data-theme="claret"] .menu, [data-theme="claret"] .dlg, [data-theme="claret"] .pal { box-shadow: 0 12px 36px rgba(16,24,40,.18); }
+.menu { border-radius: 8px; padding: 5px; }
+.menu button { border-radius: 4px; min-height: 28px; }
+.menu button:hover, .menu button.hot, .menu button:focus { background: var(--c-pick); outline: 0; }
+.menu .mh { font-size: 11px; letter-spacing: 0; text-transform: none; }
 .menu hr, .menu .mh ~ .mh::before { background: var(--c-hair); }
+.dlg, .pal { border-radius: 12px; }
+.dlg-f::before, .dlg-b:not(:empty)::before { background: var(--c-hair-2); opacity: 1; }
+.dlg-h .di { border-radius: 8px; background: var(--c-pick); }
+.fld input, .fld select, .chips select, .chips input, .seg, .rwrap { border-radius: var(--c-rs); }
+.seg button { border-radius: 4px; }
+.pal-item { border-radius: var(--c-rs); }
+.pal-item.hot { background: var(--c-pick); }
+.pal-foot { justify-content: space-between; white-space: nowrap; overflow: hidden; }
+.toast { border-radius: 8px; }
+.toast::before { width: 3px; background: var(--accent); }
+.cp { background: var(--c-well); border: 1px solid var(--c-hair-2); border-radius: var(--c-rs); }
+.dragtip { background: var(--accent); color: var(--c-on-acc); border-radius: 4px; }
+.keys { columns: 3 200px; column-gap: 28px; }
+.keys section { display: inline-block; width: 100%; vertical-align: top; padding: 0 0 16px; }
+.keys h3 { margin: 0 0 5px; font-size: 12px; font-weight: 600; color: var(--c-acc-hi); }
+.keys section > div { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 3px 0; font-size: 12px; color: var(--text-2); }
+
+/* small things */
 input::placeholder { color: var(--muted); opacity: 1; }
 .tabs:not(.ovf) .tsc { display: none; }   /* the arrows and the list of tabs: only when the tabs do not all fit */
 .csep { display: inline-flex; align-items: center; }
 .crumb > svg { display: block; }
-.mill { padding: 0 4px; }
-.qgrid, .dgrid { gap: 9px; }
-.pv-facts { column-gap: 0; }
-.pv-facts dt { padding-right: 12px; }
-.pv-facts dd { padding-right: 14px; }
 .preview:not(.dock) .pv-body:has(> .pv-none:only-child) { display: grid; place-items: center; }
 .empty.wait { animation: fade .2s .15s var(--ease) both; }   /* a folder that opens at once never shows it */
 </style>
@@ -1273,17 +1290,18 @@ input::placeholder { color: var(--muted); opacity: 1; }
 <body>
 <div id="app">
   <aside class="side" id="side">
+    <button class="side-go" id="rPalette" title="Go anywhere, do anything (Ctrl+K)"><svg class="ico" viewBox="0 0 24 24"><use href="#i-search"/></svg><span>Go to or run</span><kbd>Ctrl K</kbd></button>
     <div class="side-pin" id="sidePin"></div>
     <div class="side-scroll" id="sideScroll"></div>
     <div class="side-tools" id="sideTools" aria-label="Atlas">
       <button class="ritem" id="rDual" title="Two panes side by side (Ctrl+\)"><svg class="ico" viewBox="0 0 24 24"><use href="#i-columns"/></svg><span>Split</span></button>
       <button class="ritem" id="rPreview" title="Preview pane (Ctrl+P)"><svg class="ico" viewBox="0 0 24 24"><use href="#i-panel"/></svg><span>Preview</span></button>
       <button class="ritem" id="rSpace" title="What's taking up space in this folder"><svg class="ico" viewBox="0 0 24 24"><use href="#i-pie"/></svg><span>Space</span></button>
-      <button class="ritem" id="rRename" title="Rename the selected items together (Ctrl+Shift+R)"><svg class="ico" viewBox="0 0 24 24"><use href="#i-rename"/></svg><span>Rename</span></button>
       <button class="ritem" id="rCopies" title="Copies and moves"><svg class="ico" viewBox="0 0 24 24"><use href="#i-copies"/></svg><span>Copies</span><span class="badge" id="copyBadge" hidden>0</span></button>
-      <button class="ritem" id="rPalette" title="Go anywhere, do anything (Ctrl+K)"><svg class="ico" viewBox="0 0 24 24"><use href="#i-command"/></svg><span>Go to</span></button>
       <button class="ritem" id="rTheme" title="Theme"><svg class="ico" viewBox="0 0 24 24"><use href="#i-palette"/></svg><span>Theme</span></button>
+      <button class="ritem" id="rKeys" title="Keyboard shortcuts (F1)"><svg class="ico" viewBox="0 0 24 24"><use href="#i-keys"/></svg><span>Shortcuts</span></button>
     </div>
+    <div class="side-grip" id="sideGrip" title="Drag to resize; double-click for the usual width"></div>
   </aside>
   <main class="work">
     <div class="panes" id="panes"></div>
@@ -1373,6 +1391,10 @@ input::placeholder { color: var(--muted); opacity: 1; }
     <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
     <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol>
     <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></symbol>
+    <symbol id="i-keys" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6.5 10h.01M10 10h.01M13.5 10h.01M17 10h.01M8 14h8"/></symbol>
+    <symbol id="i-sort" viewBox="0 0 24 24"><path d="M7 5v14M3.5 15.5L7 19l3.5-3.5M13 7h8M13 12h6M13 17h4"/></symbol>
+    <symbol id="i-tocopy" viewBox="0 0 24 24"><rect x="3" y="5" width="8" height="14" rx="1.5"/><path d="M15 12h6M18 9v6"/></symbol>
+    <symbol id="i-tomove" viewBox="0 0 24 24"><rect x="3" y="5" width="8" height="14" rx="1.5"/><path d="M14 12h7M18 9l3 3-3 3"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
     <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></symbol>
     <symbol id="i-newfolder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 10v6M9 13h6"/></symbol>
@@ -1465,9 +1487,10 @@ input::placeholder { color: var(--muted); opacity: 1; }
 
   /* ---- Saved choices ----------------------------------------------------------------------------- */
   var KEY = "fileDesk.v1";
-  var S = { theme: "graphitedk", favs: [], groups: [], recent: [], servers: [], shares: [], hidden: false, dual: false, preview: true, side: true, mill: true, pvPos: "bottom", pvH: 200, pvW: 50, session: null };
+  var S = { theme: "graphitedk", favs: [], groups: [], recent: [], servers: [], shares: [], hidden: false, dual: false, preview: true, side: true, mill: true, pvPos: "bottom", pvH: 200, pvW: 50, sideW: 0, shut: [], session: null };
   try { var saved = JSON.parse((W.__atlasStore ? W.__atlasStore.get() : localStorage.getItem(KEY)) || "null"); if (saved) { for (var sk in saved) { S[sk] = saved[sk]; } } } catch (e) { }
   if (!Array.isArray(S.groups)) { S.groups = []; }
+  if (!Array.isArray(S.shut)) { S.shut = []; }
   if (W.__atlasLinux && (W.__atlasSystem || "linux") === "linux" && !S.omarchyOnce) { S.theme = "omarchy"; S.omarchyOnce = true; }
   S.side = true;   // the side bar is always there when Atlas opens (Ctrl+B still hides it for a while)
   var saveT = 0;
@@ -1794,26 +1817,23 @@ input::placeholder { color: var(--muted); opacity: 1; }
     el.innerHTML =
       "<div class='tabs' role='tablist'></div>" +
       "<div class='bar'>" +
-        "<button class='ib mt' data-a='mill' title='Folder columns (Ctrl+Shift+M)'>" + svg("mill") + "</button>" +
+        "<span class='nav'><button class='ib' data-a='back' title='Back (Alt+Left)'>" + svg("back") + "</button>" +
+        "<button class='ib' data-a='fwd' title='Forward (Alt+Right)'>" + svg("fwd") + "</button>" +
+        "<button class='ib' data-a='up' title='Up a folder (Alt+Up)'>" + svg("up") + "</button>" +
+        "<button class='ib' data-a='refresh' title='Refresh (F5)'>" + svg("refresh") + "</button></span>" +
         "<div class='crumbs' title='Click to type a folder (Ctrl+L)'></div>" +
         "<button class='ib' data-a='fav' title='Add to favourites (Ctrl+D)'>" + svg("star") + "</button>" +
         "<div class='find'>" + svg("search") + "<input placeholder='Filter or search' spellcheck='false' aria-label='Filter or search'><button class='ib fx' data-a='filters' title='Filters'>" + svg("filter") + "</button></div>" +
         "<button class='ib' data-a='more' title='More'>" + svg("more") + "</button>" +
       "</div>" +
-      "<div class='mill' hidden></div>" +
-      "<div class='ttl'><h2></h2><span class='tsub'></span><span class='grow'></span>" +
-        "<button class='btn sm dng' data-a='emptytrash' hidden>" + svg("trash") + "Empty Trash</button>" +
-        // the folder's tools, together in one floating pill
-        "<span class='tgrp'>" +
-        "<button class='ib' data-a='back' title='Back (Alt+Left)'>" + svg("back") + "</button>" +
-        "<button class='ib' data-a='fwd' title='Forward (Alt+Right)'>" + svg("fwd") + "</button>" +
-        "<button class='ib' data-a='up' title='Up a folder (Alt+Up)'>" + svg("up") + "</button>" +
-        "<i class='tsep'></i>" +
-        "<button class='ib' data-a='refresh' title='Refresh (F5)'>" + svg("refresh") + "</button>" +
-        "<button class='ib' data-a='new' title='New folder (Ctrl+Shift+N)'>" + svg("newfolder") + "</button>" +
-        "<button class='ib' data-a='view' title='Details or tiles (Ctrl+Shift+V)'>" + svg("grid") + "</button>" +
-        "</span>" +
+      // what can be done here: the left side follows the selection (paintCmd), the right side is how the list looks
+      "<div class='cmd' role='toolbar' aria-label='Commands'><div class='cmd-l'></div><span class='grow'></span>" +
+        "<button class='cb' data-a='sort' title='Sort the list'></button>" +
+        "<span class='vseg'><button class='ib' data-a='details' title='Details (Ctrl+Shift+V)'>" + svg("list") + "</button>" +
+        "<button class='ib' data-a='tiles' title='Tiles (Ctrl+Shift+V)'>" + svg("grid") + "</button></span>" +
+        "<button class='ib mt' data-a='mill' title='Folder columns (Ctrl+Shift+M)'>" + svg("mill") + "</button>" +
       "</div>" +
+      "<div class='mill' hidden></div>" +
       "<div class='chips' hidden></div>" +
       "<div class='banner' hidden></div>" +
       "<div class='head cols'></div>" +
@@ -2191,13 +2211,8 @@ input::placeholder { color: var(--muted); opacity: 1; }
     fav.classList.toggle("on", isFav);
     fav.disabled = !t.path;
     fav.title = isFav ? "Remove from favourites (Ctrl+D)" : "Add to favourites (Ctrl+D)";
-    put(el.querySelector("[data-a=view]"), svg(t.view === "grid" ? "list" : "grid"));
-    var et = el.querySelector("[data-a=emptytrash]"), inBin = !!t.isTrash && t.mode === "folder";
-    et.hidden = !inBin; et.disabled = inBin && !t.entries.length;
-    el.querySelector("[data-a=new]").disabled = inBin;
     el.querySelector("[data-a=filters]").classList.toggle("on", t.chips || !!(t.f.type || t.f.when || t.f.size || t.f.ext));
     paintCrumbs(i);
-    paintTitle(i);
     paintMill(i);
     var fin = el.querySelector(".find input");
     if (D.activeElement !== fin) { fin.value = t.mode === "search" ? t.search.query : t.filter; }
@@ -2227,28 +2242,61 @@ input::placeholder { color: var(--muted); opacity: 1; }
     paintStatus(i);
   }
 
-  /* ---- The big title: the folder you are in ---------------------------------------------------------- */
-  function paintTitle(i) {
-    var p = panes[i], t = tabOf(p), h = p.el.querySelector(".ttl h2"), sub = p.el.querySelector(".ttl .tsub");
-    var label, ic, note = "";
-    if (isRecent(t)) { label = "Recent"; ic = svg("clock"); note = t.search.done ? plural(t.search.items.length, "file") + " opened lately" : "\u2026"; }
-    else if (t.mode === "search") { label = t.search.query || "Search"; ic = svg("search"); note = "Search in " + baseName(t.search.root) + (t.search.done ? ", " + plural(t.search.items.length, "match") : "\u2026"); }
-    else if (t.mode === "space") { label = baseName(t.space.path); ic = svg("pie"); note = "What's taking up space"; }
-    else if (t.path === "") { label = "This PC"; ic = svg("pc"); note = whoAmI.machine || ""; }
-    else {
-      label = inZip(t) ? baseName(t.path) : baseName(t.path);
-      ic = /^\\\\[^\\]+$/.test(t.path) ? svg("server") : /^[A-Za-z]:\\?$/.test(t.path) ? svg("drive") : "<span class='fi'>" + folderSvg() + "</span>";
-      if (t.loading && !t.quietLoad) { note = "Opening\u2026"; }
-      else if (!t.error) {
-        var nd = 0, nf = 0;
-        t.entries.forEach(function (e) { if (S.hidden || !isHidden(e)) { if (e.d) { nd++; } else { nf++; } } });
-        note = (nd ? plural(nd, "folder") : "") + (nd && nf ? ", " : "") + (nf ? plural(nf, "file") : "") || "Empty";
-        if (t.isTrash) { label = "Trash"; ic = svg("trash"); note = t.entries.length ? plural(t.entries.length, "item") + " \u00B7 restore them, or empty the Trash to free the space" : "The Trash is empty"; }
-      }
+  /* ---- The command bar: what can be done with what's selected ------------------------------------------
+     Each command keeps its place and is greyed out when it can't be used, so the hand learns where it is.
+     Painted with the status bar, which already follows every change of selection. */
+  var SORTS = [["name", "Name"], ["mod", "Modified"], ["size", "Size"], ["ext", "Extension"]];
+  function sortName(t) {
+    var k = t.sort.key === "type" ? "ext" : t.sort.key;
+    if (k === "folder") { return "Folder"; }
+    var hit = SORTS.filter(function (x) { return x[0] === k; })[0];
+    return hit ? hit[1] : "Name";
+  }
+  function canMakeHere(t) { return !!t.path && t.mode === "folder" && !t.isTrash && !/^\\\\[^\\]+$/.test(t.path) && !inZip(t); }
+  function paintCmd(i) {
+    var p = panes[i], t = tabOf(p), bar = p.el.querySelector(".cmd");
+    bar.hidden = (t.path === "" && t.mode === "folder") || t.mode === "space";
+    if (bar.hidden) { return; }
+    var sel = selected(t), n = sel.length, one = n === 1 ? sel[0] : null, zip = inZip(t), can = canMakeHere(t);
+    var btn = function (a, ic, label, on, tip, cls) {
+      return "<button class='cb" + (cls ? " " + cls : "") + "' data-a='" + a + "' title='" + esc(tip || label) + "'" + (on ? "" : " disabled") + ">" + svg(ic) + "<span>" + esc(label) + "</span></button>";
+    };
+    var sep = "<i class='tsep'></i>", html;
+    if (PICK) { html = btn("new", "newfolder", "New folder", can, "New folder (Ctrl+Shift+N)"); }
+    else if (t.isTrash && t.mode === "folder") {
+      html = btn("restore", "back", "Restore", n > 0, "Put back where it was") + btn("delperm", "trash", "Delete permanently", n > 0, "Delete permanently (Del)", "dng") + sep +
+        btn("emptytrash", "trash", "Empty Trash", t.entries.length > 0, "Empty Trash", "dng");
+    } else if (zip) {
+      html = btn("open", "open", "Open", n > 0, "Open (Enter)") + btn("extract", "down", "Extract", n > 0, "Extract what's selected") + btn("copypath", "link", "Copy path", true, "Copy path (Ctrl+Shift+C)");
+    } else {
+      html = "<span class='split'>" + btn("new", "newfolder", "New folder", can, "New folder (Ctrl+Shift+N)") + "<button class='cb chv' data-a='newmenu' title='Make something else'" + (can ? "" : " disabled") + ">" + svg("chev") + "</button></span>" + sep +
+        btn("cut", "cut", "Cut", n > 0, "Cut (Ctrl+X)") + btn("copy", "copy", "Copy", n > 0, "Copy (Ctrl+C)") + btn("paste", "paste", "Paste", can, "Paste (Ctrl+V)") + sep +
+        btn("rename", "rename", "Rename", n > 0, n > 1 ? "Rename together (Ctrl+Shift+R)" : "Rename (F2)") + btn("del", "trash", "Delete", n > 0, "Delete (Del)", "dng") +
+        (S.dual ? sep + btn("toother", "tocopy", "Copy across", n > 0, "Copy to the other pane") + btn("moveother", "tomove", "Move across", n > 0, "Move to the other pane") : "") +
+        (one && (t.mode === "search" || isZipFile(one)) ? sep : "") +
+        (one && t.mode === "search" ? btn("where", "folder", "Open its folder", true) : "") +
+        (one && isZipFile(one) ? btn("unzip", "down", "Extract all", true) : "");
     }
-    put(h, ic + "<span class='tn'>" + esc(label) + "</span>");
-    h.title = t.mode === "folder" ? (t.path || "This PC") : "";
-    if (sub.textContent !== note) { sub.textContent = note; }
+    // (nothing else writes here, so the same html means the buttons are right as they are)
+    var box = bar.querySelector(".cmd-l");
+    if (box._h !== html) { box.innerHTML = html; box._h = html; }
+    put(bar.querySelector("[data-a=sort]"), svg("sort") + "<span>" + sortName(t) + "</span><i class='dir'>" + (t.sort.dir > 0 ? "\u2191" : "\u2193") + "</i>");
+    bar.querySelector("[data-a=details]").classList.toggle("on", t.view !== "grid");
+    bar.querySelector("[data-a=tiles]").classList.toggle("on", t.view === "grid");
+  }
+  function sortBy(i, key, dir) {
+    var t = tabOf(panes[i]);
+    if (isRecent(t)) { t.search.sorted = true; }
+    t.sort = { key: key, dir: dir }; t.viewCache = null; paintPane(i); save();
+  }
+  function sortMenu(i, b) {
+    var t = tabOf(panes[i]), r = b.getBoundingClientRect(), at = t.sort.key === "type" ? "ext" : t.sort.key, tick = function (on) { return on ? "  \u2713" : ""; };
+    menu(r.right - 210, r.bottom + 4, [{ head: "Sort by" }].concat(SORTS.map(function (x) {
+      return { label: x[1] + tick(at === x[0]), icon: x[0] === "name" ? "doc" : x[0] === "mod" ? "clock" : x[0] === "size" ? "pie" : "list",
+        run: function () { sortBy(i, x[0], at === x[0] ? t.sort.dir : x[0] === "mod" || x[0] === "size" ? -1 : 1); } };
+    }), [{ head: "Order" },
+      { label: (at === "mod" ? "Oldest first" : at === "size" ? "Smallest first" : "A to Z") + tick(t.sort.dir > 0), icon: "up", run: function () { sortBy(i, t.sort.key, 1); } },
+      { label: (at === "mod" ? "Newest first" : at === "size" ? "Largest first" : "Z to A") + tick(t.sort.dir < 0), icon: "down", run: function () { sortBy(i, t.sort.key, -1); } }]));
   }
 
   /* ---- Folder columns: one column per folder on the way to this one --------------------------------- */
@@ -2638,9 +2686,9 @@ input::placeholder { color: var(--muted); opacity: 1; }
       "<div class='dim r'>" + esc(sz) + "</div></div>";
   }
   function extCell(e) {
-    if (e.d) { return "<div class='cx dir' title='" + esc(typeLabel(e)) + "'>" + (e.a === "share" ? "SHARE" : "DIR") + "</div>"; }
-    var x = extOf(e.n).slice(1), c = KCOL[kindOf(e)];
-    return "<div class='cx' title='" + esc(typeLabel(e)) + "'" + (c ? " style='color:" + c + "'" : "") + ">" + esc(x.length > 6 ? x.slice(0, 6) + "\u2026" : x) + "</div>";
+    if (e.d) { return "<div class='cx dir' title='" + esc(typeLabel(e)) + "'>" + (e.a === "share" ? "share" : "folder") + "</div>"; }
+    var x = extOf(e.n).slice(1);
+    return "<div class='cx' title='" + esc(typeLabel(e)) + "'>" + esc(x.length > 6 ? x.slice(0, 6) + "\u2026" : x) + "</div>";
   }
   // how long ago, as a small chip: minutes, hours, days, months, years
   function ageChip(ms) {
@@ -2774,8 +2822,15 @@ input::placeholder { color: var(--muted); opacity: 1; }
     });
   }
 
+  function countText(v) {
+    var nd = 0; v.forEach(function (e) { if (e.d) { nd++; } });
+    var nf = v.length - nd;
+    return !v.length ? "Empty" : (nd ? plural(nd, "folder") : "") + (nd && nf ? ", " : "") + (nf ? plural(nf, "file") : "");
+  }
+
   /* ---- Status bar ---------------------------------------------------------------------------------- */
   function paintStatus(i) {
+    paintCmd(i);
     var p = panes[i], t = tabOf(p), box = p.el.querySelector(".st-info");
     if (t.path === "" && t.mode === "folder") { put(box, "<span>" + plural(drives.length, "drive") + "</span><span class='grow'></span><span>" + esc(whoAmI.user || "") + (whoAmI.machine ? " on " + esc(whoAmI.machine) : "") + "</span>"); return; }
     if (t.mode === "space") { put(box, "<span>" + (t.space && t.space.done ? "Added up " + plural(t.space.rows.length, "folder") : "Adding up\u2026") + "</span><span class='grow'></span><span>Click a folder to look inside it</span>"); return; }
@@ -2784,7 +2839,7 @@ input::placeholder { color: var(--muted); opacity: 1; }
     sel.forEach(function (e) { if (e.d) { folders++; if (t.sizes[e.p] != null) { bytes += t.sizes[e.p]; } } else { bytes += e.s; } });
     var total = t.mode === "search" ? v.length : t.entries.length;
     var hiddenN = (!S.hidden && t.mode === "folder") ? t.entries.filter(isHidden).length : 0;
-    var shown = v.length < total - hiddenN ? v.length + " of " + (total - hiddenN) + " shown" : plural(v.length, "item");
+    var shown = v.length < total - hiddenN ? v.length + " of " + (total - hiddenN) + " shown" : t.mode === "folder" ? countText(v) : plural(v.length, "item");
     if (hiddenN) { shown += " (" + hiddenN + " hidden)"; }
     var free = "";
     var r = rootOf(t.path);
@@ -2806,7 +2861,12 @@ input::placeholder { color: var(--muted); opacity: 1; }
       return "<button class='sitem" + (isHere(path) ? " here" : "") + "' data-go='" + esc(path) + "' title='" + esc(path || "This PC") + "'" + (extra || "") + ">" + svg(ic) +
         "<span class='lbl'>" + esc(label) + (sub ? "<span class='sub'>" + sub + "</span>" : "") + "</span></button>";
     };
-    var card = function (title, body, extra, btns) { return "<div class='sgroup'" + (extra || "") + ">" + (title ? "<div class='shead'><span>" + esc(title) + "</span>" + (btns || "") + "</div>" : "") + body + "</div>"; };
+    // a section folds away under its heading (fold: what it's remembered by, as a group may be named like a section)
+    var card = function (title, body, extra, btns, fold) {
+      var key = fold || title, shut = !PICK && !!title && S.shut.indexOf(key) !== -1;
+      return "<div class='sgroup" + (shut ? " shut" : "") + "'" + (extra || "") + ">" + (title ? "<div class='shead'>" + (PICK ? "<span>" + esc(title) + "</span>" :
+        "<button class='sfold' data-fold='" + esc(key) + "' aria-expanded='" + !shut + "'>" + svg("chev") + "<span>" + esc(title) + "</span></button>") + (btns || "") + "</div>" : "") + (shut ? "" : body) + "</div>";
+    };
     if (PICK) {
       var ph = card("", places.map(function (pl) { return item(pl.path, pl.name, "", PLACEICON[pl.name] || "folder"); }).join(""));
       if (S.favs.length) { ph += card("Favourites", S.favs.map(function (f) { return item(f, baseName(f), "", "starf"); }).join("")); }
@@ -2819,9 +2879,9 @@ input::placeholder { color: var(--muted); opacity: 1; }
     var pin = card("Drives", drives.length ? drives.map(function (d) {
       var used = d.total ? (d.total - d.free) / d.total : 0;
       var name = LINUX ? driveName(d) : d.path.slice(0, 2) + (d.label ? " " + d.label : d.type === "Network" ? " Network" : d.type === "Removable" ? " USB" : "");
-      return "<button class='sitem sdrv" + (isHere(d.path) ? " here" : "") + "' data-go='" + esc(d.path) + "' title='" + esc(d.unc || d.path) + "'>" +
-        "<span class='top'>" + svg(driveIcon(d)) + "<span class='lbl'>" + esc(name) + "</span>" + (d.ready && d.total ? "<span class='pct'>" + Math.round(used * 100) + "%</span>" : "") + "</span>" +
-        (d.ready && d.total ? "<span class='dbar'><i class='" + (used > 0.9 ? "full" : "") + "' style='width:" + Math.max(1, Math.round(used * 100)) + "%'></i></span><span class='sub'>" + esc(fmtSize(d.free) + " free of " + fmtSize(d.total)) + "</span>" :
+      return "<button class='sitem sdrv" + (isHere(d.path) ? " here" : "") + "' data-go='" + esc(d.path) + "' title='" + esc((d.unc || d.path) + (d.ready && d.total ? "\n" + fmtSize(d.free) + " free of " + fmtSize(d.total) + ", " + Math.round(used * 100) + "% used" : "")) + "'>" +
+        "<span class='top'>" + svg(driveIcon(d)) + "<span class='lbl'>" + esc(name) + "</span>" + (d.ready && d.total ? "<span class='pct'>" + esc(fmtSize(d.free).replace(/^(\d\d+)\.\d+ /, "$1 ")) + " free</span>" : "") + "</span>" +
+        (d.ready && d.total ? "<span class='dbar'><i class='" + (used > 0.9 ? "full" : "") + "' style='width:" + Math.max(1, Math.round(used * 100)) + "%'></i></span>" :
           "<span class='sub'>" + esc(d.unc || "Not ready") + "</span>") + "</button>";
     }).join("") + vols.map(function (v) {
       return "<button class='sitem sdrv' data-vol='" + esc(v.id) + "' title='" + esc(v.device || v.name) + "'><span class='top'>" + svg("drive") + "<span class='lbl'>" + esc(v.name) + "</span></span><span class='sub'>Not opened yet \u00B7 click to open</span></button>";
@@ -2841,12 +2901,12 @@ input::placeholder { color: var(--muted); opacity: 1; }
       "<div class='sempty'>Star a folder to keep it here, or drag one in.</div>", " data-drop='fav'");
     S.groups.forEach(function (g, gi) {
       html += card(g.name, g.items.length ? g.items.map(function (f, k) { return item(f, baseName(f), "", "folder", " data-gi='" + gi + "' data-gk='" + k + "'"); }).join("") :
-        "<div class='sempty'>Drag folders here.</div>", " data-drop='g" + gi + "'", "<button data-gmenu='" + gi + "' title='Group options'>" + svg("more") + "</button>");
+        "<div class='sempty'>Drag folders here.</div>", " data-drop='g" + gi + "'", "<button data-gmenu='" + gi + "' title='Group options'>" + svg("more") + "</button>", "g:" + g.name);
     });
     html += "<button class='snew' data-newgroup>" + svg("plus") + "New group</button>";
     if (!LINUX) html += card("Network", S.servers.length ? S.servers.map(function (sv) { return item(sv, baseName(sv), esc(sv), /^\\\\[^\\]+$/.test(sv) ? "server" : "net", " data-srv='" + esc(sv) + "'"); }).join("") :
         "<div class='sempty'>Add a server such as \\\\fileserver to see its shares.</div>", "", "<button data-addsrv title='Add a server or share'>" + svg("plus") + "</button>");
-    if (S.recent.length) { html += card("Recent folders", S.recent.slice(0, 8).map(function (r) { return item(r, baseName(r), "", "clock"); }).join(""), "", "<button data-clrrec title='Clear the list'>" + svg("x") + "</button>"); }
+    if (S.recent.length) { html += card("Recent folders", S.recent.slice(0, 8).map(function (r) { return item(r, baseName(r), "", "clock").replace("sitem here", "sitem"); }).join(""), "", "<button data-clrrec title='Clear the list'>" + svg("x") + "</button>"); }
     put($("sideScroll"), html);
   }
   /* ---- Mapping network drives ---------------------------------------------------------------------- */
@@ -5029,6 +5089,14 @@ input::placeholder { color: var(--muted); opacity: 1; }
      Wiring a pane's events
      ================================================================================================ */
   var drag = null;
+  // the command bar's buttons that act on what's selected
+  var CMDS = {
+    open: function (t) { openSelected(t); }, cut: function (t) { copyItems(t, true); }, copy: function (t) { copyItems(t, false); }, paste: function (t) { pasteInto(t); },
+    rename: function (t) { startRename(t); }, del: function (t) { deleteItems(t, false); }, delperm: function (t) { deleteItems(t, true); }, restore: function (t) { restoreItems(t); },
+    toother: function (t) { toOther(t, false); }, moveother: function (t) { toOther(t, true); }, copypath: function (t) { copyPath(t); }, extract: function (t) { extractSelected(t); },
+    unzip: function (t) { var e = selected(t)[0]; if (e) { extractAll(t, e.p); } },
+    where: function (t) { var e = selected(t)[0]; if (e) { openPath(t, parentOf(e.p), { select: [baseName(e.p)] }); } }
+  };
   function wirePane(i) {
     var p = panes[i], el = p.el, list = el.querySelector(".list");
     el.addEventListener("mousedown", function () { setActive(i); }, true);
@@ -5109,13 +5177,19 @@ input::placeholder { color: var(--muted); opacity: 1; }
       else if (a === "fav") { toggleFav(t.path); }
       else if (a === "new") { newFolder(t); }
       else if (a === "emptytrash") { emptyTrash(); }
-      else if (a === "view") { t.view = t.view === "grid" ? "details" : "grid"; paintPane(i); save(); }
+      else if (a === "details" || a === "tiles") { t.view = a === "tiles" ? "grid" : "details"; paintPane(i); save(); focusList(i); }
+      else if (a === "sort") { sortMenu(i, b); }
+      else if (a === "newmenu") {
+        var nr = b.parentNode.getBoundingClientRect();
+        menu(nr.left, nr.bottom + 4, [{ label: "New folder", icon: "newfolder", key: "Ctrl+Shift+N", run: function () { newFolder(t); } }, { label: "New text file", icon: "doc", run: function () { newFile(t); } }]);
+      }
+      else if (CMDS[a]) { focusList(i); CMDS[a](t); }
       else if (a === "more") { moreMenu(i, b); }
       else if (a === "filters") { t.chips = !t.chips; paintPane(i); }
       else if (a === "mill") { toggleMill(); }
     };
     el.querySelector(".bar").addEventListener("click", onBar);
-    el.querySelector(".ttl").addEventListener("click", onBar);
+    el.querySelector(".cmd").addEventListener("click", onBar);
     var mill = el.querySelector(".mill");
     mill.addEventListener("click", function (ev) {
       var g = ev.target.closest("[data-go]"); if (!g) { return; }
@@ -5493,6 +5567,7 @@ input::placeholder { color: var(--muted); opacity: 1; }
     if (ctrl && (k === "h" || k === "H")) { ev.preventDefault(); toggleHidden(); return; }
     if (ctrl && ev.shiftKey && (k === "d" || k === "D")) { ev.preventDefault(); if (!inField && selected(t).length) { duplicateItems(t); } return; }
     if (ctrl && (k === "d" || k === "D")) { ev.preventDefault(); toggleFav(t.path); return; }
+    if (k === "F1") { ev.preventDefault(); if (!PICK) { showKeys(); } return; }
     if (k === "F5") { ev.preventDefault(); refresh(t); loadDrives(); return; }
     if (ev.altKey && k === "ArrowLeft") { ev.preventDefault(); goBack(t); return; }
     if (ev.altKey && k === "ArrowRight") { ev.preventDefault(); goFwd(t); return; }
@@ -5535,6 +5610,19 @@ input::placeholder { color: var(--muted); opacity: 1; }
     else if (k.length === 1 && !ctrl && !ev.altKey && /\S/.test(k)) { typeAhead(i, k); }
   });
   function togglePreview() { S.preview = !S.preview; layout(); }
+  var KEYS = [
+    ["Getting around", [["Go to or run anything", "Ctrl K"], ["Type a folder", "Ctrl L"], ["Filter or search", "Ctrl F"], ["Back, forward", "Alt \u2190 \u2192"], ["Up a folder", "Backspace"], ["Jump to a name", "Start typing"]]],
+    ["Tabs and panes", [["New tab", "Ctrl T"], ["Close tab", "Ctrl W"], ["Reopen closed tab", "Ctrl Shift T"], ["Next tab", "Ctrl Tab"], ["New window", "Ctrl N"], ["Split in two", "Ctrl \\"], ["Other pane", "Tab"]]],
+    ["Selected items", [["Open", "Enter"], ["Rename", "F2"], ["Rename together", "Ctrl Shift R"], ["Duplicate", "Ctrl Shift D"], ["Copy path", "Ctrl Shift C"], ["Delete", "Del"], ["Properties", "Alt Enter"], ["Undo", "Ctrl Z"]]],
+    ["Selecting", [["Everything", "Ctrl A"], ["By pattern", "Ctrl S"], ["Invert", "Ctrl Shift I"], ["New folder", "Ctrl Shift N"]]],
+    ["How it looks", [["Preview", "Space"], ["Details or tiles", "Ctrl Shift V"], ["Folder columns", "Ctrl Shift M"], ["Side bar", "Ctrl B"], ["Hidden items", "Ctrl H"], ["Bigger, smaller", "Ctrl + \u2212"]]]
+  ];
+  function showKeys() {
+    dialog({ title: "Keyboard shortcuts", icon: "keys", wide: true, buttons: [{ label: "Close", value: true, pri: true }],
+      body: "<div class='keys'>" + KEYS.map(function (g) {
+        return "<section><h3>" + esc(g[0]) + "</h3>" + g[1].map(function (k) { return "<div><span>" + esc(k[0]) + "</span><kbd>" + esc(k[1]) + "</kbd></div>"; }).join("") + "</section>";
+      }).join("") + "</div>" });
+  }
 
   /* ================================================================================================
      Command palette: go anywhere, do anything
@@ -5578,6 +5666,10 @@ input::placeholder { color: var(--muted); opacity: 1; }
       { t: "Connect to a server (SMB, SFTP, FTP, WebDAV)", ic: "net", run: function () { connectShare(); } },
       { t: "Details view", ic: "list", run: function () { t.view = "details"; paintPane(i); } },
       { t: "Tiles view", ic: "grid", run: function () { t.view = "grid"; paintPane(i); } },
+      { t: "Sort by name", ic: "sort", run: function () { sortBy(i, "name", 1); } },
+      { t: "Sort by newest first", ic: "sort", run: function () { sortBy(i, "mod", -1); } },
+      { t: "Sort by largest first", ic: "sort", run: function () { sortBy(i, "size", -1); } },
+      { t: "Keyboard shortcuts", ic: "keys", k: "F1", run: showKeys },
       { t: "Refresh", ic: "refresh", k: "F5", run: function () { refresh(t); } },
       { t: "Undo", ic: "back", k: "Ctrl+Z", run: function () { undo(); } },
       { t: "Bigger (text and all)", ic: "plus", k: "Ctrl+=", run: function () { setZoom(zoomLvl + 0.05); } },
@@ -5805,6 +5897,8 @@ input::placeholder { color: var(--muted); opacity: 1; }
     for (var k = 0; k < 10 && hexContrast(c, bg) < want; k++) { c = hexMix(c, dark ? "#ffffff" : "#000000", 0.12); }
     return c;
   }
+  // text on the accent: white, or near-black where the accent is too pale for white to read on it
+  function onAccent(acc) { return hexContrast("#ffffff", acc) >= 3 ? "#ffffff" : "#101317"; }
   function omarchyLook(pal) {
     var hex = function (v) { return /^#[0-9a-f]{6}$/i.test(v || "") ? v.toLowerCase() : ""; };
     var bg = hex(pal.background) || "#1a1b1e", fg = hex(pal.foreground) || "#f1f2f4", dark = pal.mode !== "light";
@@ -5818,7 +5912,7 @@ input::placeholder { color: var(--muted); opacity: 1; }
       "--surface-3": dark ? hexMix(bg, fg, 0.15) : hexMix(bg, fg, 0.05),
       "--line": dark ? hexMix(bg, fg, 0.22) : hexMix(bg, fg, 0.13),
       "--text": fg, "--text-2": hexMix(fg, bg, 0.14), "--muted": muted,
-      "--accent": acc, "--accent-soft": "rgba(" + a + "," + (dark ? 0.16 : 0.09) + ")", "--dark": dark ? "1" : "0",
+      "--accent": acc, "--accent-soft": "rgba(" + a + "," + (dark ? 0.16 : 0.09) + ")", "--dark": dark ? "1" : "0", "--c-on-acc": onAccent(acc),
       // folders in the theme's accent, a little brighter than the accent itself so they stand out from the text
       "--folder": readable(hexMix(acc, dark ? "#ffffff" : "#000000", 0.08), bg, dark, 3.5) } };
   }
@@ -5835,7 +5929,7 @@ input::placeholder { color: var(--muted); opacity: 1; }
       "--surface-3": dark ? tint(bg, 0.13, 0.11) : hexMix(bg, acc, 0.08),
       "--line": dark ? tint(bg, 0.18, 0.16) : hexMix(bg, acc, 0.18),
       "--text": fg, "--text-2": hexMix(fg, bg, 0.12), "--muted": readable(hexMix(hexMix(fg, bg, 0.34), acc, 0.12), bg, dark, 4.5),
-      "--accent": acc, "--accent-2": acc2, "--accent-soft": "rgba(" + a + "," + (dark ? 0.18 : 0.10) + ")", "--dark": dark ? "1" : "0",
+      "--accent": acc, "--accent-2": acc2, "--accent-soft": "rgba(" + a + "," + (dark ? 0.18 : 0.10) + ")", "--dark": dark ? "1" : "0", "--c-on-acc": onAccent(acc),
       "--head": "color-mix(in srgb, var(--surface) " + (dark ? 82 : 90) + "%, var(--accent))",
       "--sel": "color-mix(in srgb, var(--accent) " + (dark ? 24 : 14) + "%, transparent)",
       "--folder": readable(hexMix(acc, dark ? "#ffffff" : "#000000", 0.06), bg, dark, 3.5)
@@ -5879,6 +5973,7 @@ input::placeholder { color: var(--muted); opacity: 1; }
     } else {
       root.removeAttribute("data-look");
       root.setAttribute("data-theme", th.id);
+      root.style.setProperty("--c-on-acc", onAccent(th.sw));
     }
   }
   function applyOmarchy() {
@@ -5888,6 +5983,7 @@ input::placeholder { color: var(--muted); opacity: 1; }
     root.removeAttribute("data-look");
     // Atlas's own dark or light theme underneath, for everything that differs between the two
     root.setAttribute("data-theme", look.dark ? "graphitedk" : "graphite");
+    OMVARS.forEach(function (k) { root.style.removeProperty(k); });   // what the theme before it set and this one doesn't
     Object.keys(look.vars).forEach(function (k) { root.style.setProperty(k, look.vars[k]); });
     themeHost(look.dark, look.accent);
   }
@@ -5969,7 +6065,20 @@ input::placeholder { color: var(--muted); opacity: 1; }
     D.addEventListener("mousemove", mv); D.addEventListener("mouseup", up);
   });
   $("rSpace").onclick = function () { var t = cur(); openSpace(t, t.mode === "space" ? t.space.path : t.path); };
-  $("rRename").onclick = function () { bulkRename(cur()); };
+  $("rKeys").onclick = showKeys;
+  // the side bar's width: its right edge drags
+  function sideWidth() { if (S.sideW && !PICK) { $("side").style.width = S.sideW + "px"; } else { $("side").style.width = ""; } }
+  sideWidth();
+  $("sideGrip").addEventListener("mousedown", function (ev) {
+    if (ev.button !== 0) { return; }
+    ev.preventDefault();
+    var x0 = ev.clientX, w0 = $("side").getBoundingClientRect().width, moved = false;
+    D.body.style.cursor = "ew-resize"; D.body.classList.add("pvdrag");
+    var mv = function (e) { if (Math.abs(e.clientX - x0) < 3 && !moved) { return; } moved = true; S.sideW = Math.round(Math.max(170, Math.min(440, w0 + e.clientX - x0))); sideWidth(); };
+    var up = function () { D.removeEventListener("mousemove", mv); D.removeEventListener("mouseup", up); D.body.style.cursor = ""; D.body.classList.remove("pvdrag"); if (moved) { save(); W.dispatchEvent(new Event("resize")); } };
+    D.addEventListener("mousemove", mv); D.addEventListener("mouseup", up);
+  });
+  $("sideGrip").addEventListener("dblclick", function () { S.sideW = 0; sideWidth(); save(); W.dispatchEvent(new Event("resize")); });
   $("rCopies").onclick = function () { if ($("copies").hidden) { showCopies(); } else { hideCopies(); } };
   $("cpClose").onclick = hideCopies;
   $("cpClear").onclick = function () { api("copyctl", { action: "clear" }).catch(fail); };
@@ -5992,6 +6101,12 @@ input::placeholder { color: var(--muted); opacity: 1; }
     if (ev.target.closest("[data-addsrv]")) { addServer(); return; } if (ev.target.closest("[data-mapdrive]")) { mapDrive(); return; } if (ev.target.closest("[data-smb]")) { connectShare(); return; } var vb = ev.target.closest("[data-vol]"); if (vb) { mountVol(vb.getAttribute("data-vol")); return; }
     if (ev.target.closest("[data-clrrec]")) { S.recent = []; save(); paintSide(); return; }
     if (ev.target.closest("[data-newgroup]")) { newGroup(); return; }
+    var fo = ev.target.closest("[data-fold]");
+    if (fo) {
+      var fk = fo.getAttribute("data-fold"), fa = S.shut.indexOf(fk);
+      if (fa === -1) { S.shut.push(fk); } else { S.shut.splice(fa, 1); }
+      save(); paintSide(); return;
+    }
     var gm = ev.target.closest("[data-gmenu]");
     if (gm) { var r = gm.getBoundingClientRect(); groupMenu(+gm.getAttribute("data-gmenu"), r.left, r.bottom + 4); return; }
     var g = ev.target.closest("[data-go]");
