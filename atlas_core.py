@@ -687,6 +687,20 @@ def remove_tree(p):
         shutil.rmtree(p)
 
 
+def remove_moved(p, keep):
+    """Removes an item that was moved, all but the files in keep (those skipped) and the folders they are in."""
+    if not keep:
+        return remove_tree(p)
+    if p in keep:
+        return
+    for d, dirs, files in os.walk(p, topdown=False):
+        for n in files + [n for n in dirs if os.path.islink(join(d, n))]:
+            if join(d, n) not in keep:
+                os.unlink(join(d, n))
+        if not os.listdir(d):
+            os.rmdir(d)
+
+
 # ---- Copying and moving ---------------------------------------------------------------------------
 def conflicts(sources, dest):
     return {"conflicts": [base_of(str(s)) for s in sources or [] if exists(join(dest, base_of(str(s))))],
@@ -904,6 +918,8 @@ def copy(sources, dest, move, policy, state, dests=None):
     policy = policy or "keep"
     state.phase = "counting"
     plan, problems, quick, tops = [], [], [], []
+    failed_under = []   # what could not be copied: a move leaves the item it is in where it was
+    skipped = []        # what was left alone because its name is taken: a move keeps these originals
     total = count = 0
     src_list = list(sources or [])
     for si, src in enumerate(src_list):
@@ -958,6 +974,7 @@ def copy(sources, dest, move, policy, state, dests=None):
                     items = children(a)
                 except OSError as e:
                     problems.append({"path": a, "error": e.strerror or str(e)})
+                    failed_under.append(a)
                     continue
                 for de in items:
                     t = join(b, de.name)
@@ -974,6 +991,7 @@ def copy(sources, dest, move, policy, state, dests=None):
                             count += 1
                     except OSError as e:
                         problems.append({"path": de.path, "error": e.strerror or str(e)})
+                        failed_under.append(de.path)
         elif os.path.islink(src_full):
             plan.append(("link", src_full, target, 0, 0))
         else:
@@ -1007,7 +1025,6 @@ def copy(sources, dest, move, policy, state, dests=None):
         except OSError as e:
             problems.append({"path": a, "error": e.strerror or str(e)})
 
-    failed_under = []
     for kind_, frm, to, size, mtime in plan:
         if state.cancel:
             break
@@ -1021,6 +1038,7 @@ def copy(sources, dest, move, policy, state, dests=None):
             try:
                 if os.path.lexists(to):
                     if policy == "skip":
+                        skipped.append(frm)
                         continue
                     os.unlink(to)
                 os.symlink(os.readlink(frm), to)
@@ -1033,7 +1051,7 @@ def copy(sources, dest, move, policy, state, dests=None):
             if state.cancel or any(f == frm or f.startswith(frm + SEP) for f in failed_under):
                 continue
             try:
-                remove_tree(frm)
+                remove_moved(frm, {f for f in skipped if f == frm or f.startswith(frm + SEP)})
             except OSError as e:
                 problems.append({"path": frm, "error": "Copied, but the original could not be removed: " + (e.strerror or str(e))})
             continue
@@ -1042,6 +1060,7 @@ def copy(sources, dest, move, policy, state, dests=None):
         ok = False
         try:
             if policy == "skip" and exists(to):
+                skipped.append(frm)
                 state.files_done += 1
                 state.bytes_done += size
                 continue

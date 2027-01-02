@@ -126,6 +126,28 @@ try:
     check("copy a folder", r.get("filesDone") == 3 and not r.get("problems"), r)
     r = run("copy", sources=[os.path.join(b, "a")], dest=box, move=True, policy="keep")
     check("move it where a folder of that name is", not r.get("problems") and os.path.isdir(os.path.join(box, "a (2)")), r)
+    # a folder moved onto one of the same name: what is skipped keeps its original, the rest goes
+    def put(text, *parts):
+        p = os.path.join(box, *parts)
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        with open(p, "w", newline="") as f:
+            f.write(text)
+        return p
+
+    def read(p):
+        try:
+            with open(p) as f:
+                return f.read()
+        except OSError:
+            return None
+    mine, new = put("mine", "m", "d", "in", "same.txt"), put("new", "m", "d", "gone", "new.txt")
+    theirs = put("theirs", "n", "d", "in", "same.txt")
+    r = run("copy", sources=[os.path.join(box, "m", "d")], dest=os.path.join(box, "n"), move=True, policy="skip")
+    got = [read(mine), read(theirs), read(new), read(os.path.join(box, "n", "d", "gone", "new.txt")), os.path.isdir(os.path.dirname(new))]
+    check("a move with Skip keeps the originals it skipped", not r.get("problems") and got == ["mine", "theirs", None, "new", False], [r, got])
+    r = run("copy", sources=[os.path.join(box, "m", "d")], dest=os.path.join(box, "n"), move=True, policy="replace")
+    got = [read(theirs), os.path.exists(os.path.join(box, "m", "d"))]
+    check("a move with Replace takes them all", not r.get("problems") and got == ["mine", False], [r, got])
     r = run("rename", items=[{"path": os.path.join(box, "a (2)"), "name": "c"}])
     check("rename", r.get("done") == 1 and os.path.isdir(os.path.join(box, "c")), r)
 
